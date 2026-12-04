@@ -20,27 +20,27 @@ exp8,study_b_cubic_ratio_r2.0,0.9999999999750001,1.0,0.01,True,S(N) / (r^2 N^3 /
 exp8,study_c_geometric_sum,0.3333333333333333,0.3333333333333333,1e-12,True,a_i = 0.5^i: (4.11) computed from r_i = mu_i + sqrt(lam_i) a_i equals sum a_i^2 = 1/3
 exp8,study_c_polynomial_sum,1.6449240668982326,1.644924066898227,1e-09,True,a_i = 1/i: sum (r-mu)^2/lam equals sum a_i^2
 exp8,study_c_polynomial_limit,1.6449340668482326,1.6449340668482264,1e-09,True,limit pi^2/6
-exp8,ols_log_drift_P,3.1658609468025003,0.0,4.742457040857367,True,"max |z| over 30 tests, family-wise level of MC_Z; drift mu_i - lam_i/2 of log X^i (4.7), (4.12)"
-exp8,ols_volatility_P,2.384584515284625,0.0,4.742457040857367,True,"max |z| over 30 tests, family-wise level of MC_Z; volatility sqrt(lam_i)"
-exp8,ols_log_drift_Q,1.968857644249504,0.0,4.742457040857367,True,"max |z| over 30 tests, family-wise level of MC_Z; drift r_i - lam_i/2 of log X^i (4.7), (4.12)"
-exp8,ols_volatility_Q,1.9730111789553797,0.0,4.742457040857367,True,"max |z| over 30 tests, family-wise level of MC_Z; volatility sqrt(lam_i)"
-exp8,second_moment_t0.5,1.6964173050086777,1.7017280024255095,0.02270651990069156,True,closed form sum x_i^2 exp((2 mu_i + lam_i) t); MC mean of ||X_t||^2
-exp8,second_moment_t1.0,1.7906435942030305,1.797091374512549,0.03462529388258996,True,closed form sum x_i^2 exp((2 mu_i + lam_i) t); MC mean of ||X_t||^2
-exp8,tail_second_moment,1.969211041206703,0.0,4.252770842075454,True,"max |z| over 3 tests, family-wise level of MC_Z; E sum_{i>N} (X^i_T)^2 against the closed-form tail"
-exp8,pathwise_tail_vanishes,1.0181864796443203,1.0,4.0,True,largest pathwise tail norm^2 at the last N over its expectation (no path carries a heavy tail); tails decrease in N
+exp8,ols_log_drift_P,2.436713577081512,0.0,4.9807372809682455,True,"max |z| over 100 tests, family-wise level of MC_Z; drift mu_i - lam_i/2 of log X^i (4.7), (4.12)"
+exp8,ols_volatility_P,3.638623217093126,0.0,4.9807372809682455,True,"max |z| over 100 tests, family-wise level of MC_Z; volatility sqrt(lam_i)"
+exp8,ols_log_drift_Q,2.6010512304891202,0.0,4.9807372809682455,True,"max |z| over 100 tests, family-wise level of MC_Z; drift r_i - lam_i/2 of log X^i (4.7), (4.12)"
+exp8,ols_volatility_Q,2.547875580027049,0.0,4.9807372809682455,True,"max |z| over 100 tests, family-wise level of MC_Z; volatility sqrt(lam_i)"
+exp8,second_moment_t0.5,1.7210211815040768,1.7214599965507846,0.003961008689808311,True,closed form sum x_i^2 exp((2 mu_i + lam_i) t); MC mean of ||X_t||^2
+exp8,second_moment_t1.0,1.8127967813046133,1.8135336115835163,0.006113970270048039,True,closed form sum x_i^2 exp((2 mu_i + lam_i) t); MC mean of ||X_t||^2
+exp8,tail_second_moment,1.0622692834844714,0.0,4.365754044188174,True,"max |z| over 5 tests, family-wise level of MC_Z; E sum_{i>N} (X^i_T)^2 against the closed-form tail"
+exp8,pathwise_tail_vanishes,1.0045456526631065,1.0,4.0,True,largest pathwise tail norm^2 at the last N over its expectation (no path carries a heavy tail); tails decrease in N
 exp8,pathwise_tail_decreasing,1.0,1.0,0.0,True,max over paths of the tail norm^2 decreases in N
 exp8,second_moment_series_tail,1.1243646243903118e-05,0.0,2.3470217420117846e-05,True,sum_{i>N/2} x_i^2 exp((2 mu_i + lam_i) T) <= e^{c T} sum_{i>N/2} i^-2: series converges
-exp8,girsanov_norm_sq,0.44465077921686924,0.44465077921687,4.4465077921687003e-11,True,||theta||^2_U0 = sum lam_i^0.6 = vol1^1.2 (zeta(1.2) - Hurwitz tail) (4.11)
+exp8,girsanov_norm_sq,0.5222810299551297,0.5222810299551309,5.2228102995513095e-11,True,||theta||^2_U0 = sum lam_i^0.6 = vol1^1.2 (zeta(1.2) - Hurwitz tail) (4.11)
 exp8,sigma_x_theta_equals_M_minus_A_x,0.0,0.0,1e-14,True,diag(x) theta = (M - A) x at 50 random states
-exp8,girsanov_density_mean,0.9960128436966176,1.0,0.05332728923087446,True,E^P[dQ/dP] = 1
-exp8,girsanov_density_second_moment,1.5250763054563292,1.5599453353682464,0.26295913959022077,True,E^P[(dQ/dP)^2] = exp(||theta||^2 T) (Novikov / L2 moment)
-exp8,martingale_direct_Q,2.449475587682722,0.0,4.960310645652393,True,"max |z| over 90 tests, family-wise level of MC_Z; E[e^{-r_i t} X^i_t / x_i] = 1 (4.14) at t in {T/4, T/2, T}"
-exp8,martingale_weighted_P,1.6473637937393015,0.0,4.960310645652393,True,"max |z| over 90 tests, family-wise level of MC_Z; E[e^{-r_i t} X^i_t / x_i] = 1 (4.14) at t in {T/4, T/2, T}"
-exp8,martingale_conditional_strata,1.6853787000734215,0.0,4.705398988395887,True,"max |z| over 25 tests, family-wise level of MC_Z; E[M_T - M_{T/2} | X_{T/2} quintile] = 0 for the first five coordinates"
-exp8,positivity_count,0.0,0.0,0.0,True,"number of (path, time, coordinate) with X^i_t <= 0; min relative state 5.321e-01"
-exp8,uniqueness_rank,30.0,30.0,0.0,True,rank of the stacked system diag(X_t^k) theta~ = (mu - r) X_t^k
-exp8,uniqueness_solution_error,4.556299442605034e-17,0.0,1e-10,True,relative error of the least-squares solution against theta (4.13)
-exp8,uniqueness_residual,5.95292441291592e-18,0.0,1e-14,True,residual of the least-squares solution
-exp8,contrast_rank_deficiency,27.0,27.0,0.0,True,"x^i = 0 for the first coordinates: X^i stays 0, rank n - k"
+exp8,girsanov_density_mean,1.0027393298601035,1.0,0.010506623384738819,True,E^P[dQ/dP] = 1
+exp8,girsanov_density_second_moment,1.6954113577569836,1.6858687843593338,0.0552720912466344,True,E^P[(dQ/dP)^2] = exp(||theta||^2 T) (Novikov / L2 moment)
+exp8,martingale_direct_Q,3.0036223244760007,0.0,5.189251018119553,True,"max |z| over 300 tests, family-wise level of MC_Z; E[e^{-r_i t} X^i_t / x_i] = 1 (4.14) at t in {T/4, T/2, T}"
+exp8,martingale_weighted_P,2.0630338298554856,0.0,5.189251018119553,True,"max |z| over 300 tests, family-wise level of MC_Z; E[e^{-r_i t} X^i_t / x_i] = 1 (4.14) at t in {T/4, T/2, T}"
+exp8,martingale_conditional_strata,2.132062752492445,0.0,4.705398988395887,True,"max |z| over 25 tests, family-wise level of MC_Z; E[M_T - M_{T/2} | X_{T/2} quintile] = 0 for the first five coordinates"
+exp8,positivity_count,0.0,0.0,0.0,True,"number of (path, time, coordinate) with X^i_t <= 0; min relative state 5.858e-01"
+exp8,uniqueness_rank,100.0,100.0,0.0,True,rank of the stacked system diag(X_t^k) theta~ = (mu - r) X_t^k
+exp8,uniqueness_solution_error,1.8225197770420137e-16,0.0,1e-10,True,relative error of the least-squares solution against theta (4.13)
+exp8,uniqueness_residual,7.735993605135664e-17,0.0,1e-14,True,residual of the least-squares solution
+exp8,contrast_rank_deficiency,97.0,97.0,0.0,True,"x^i = 0 for the first coordinates: X^i stays 0, rank n - k"
 exp8,contrast_nonunique_residual,0.0,0.0,1e-14,True,theta + 1 on the zero coordinates also solves the equations: no uniqueness
 exp8,contrast_min_norm_differs,0.08125012631980356,0.08125012631980356,1e-09,True,the minimum-norm solution drops the unidentified components of theta

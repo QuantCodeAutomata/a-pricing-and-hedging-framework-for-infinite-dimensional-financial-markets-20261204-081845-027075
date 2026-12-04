@@ -1,15 +1,15 @@
 experiment,check,value,reference,tolerance,passed,note
 exp12,gauss_hermite_conditional_converged_N4,0.027953190160778022,0.027953190160778033,1e-08,True,smooth (N-1)-dim integrand: last two node counts agree (4.107)
 exp12,gauss_hermite_direct_vs_conditional_N4,0.02796978592803311,0.027953190160778033,0.0002096162701935196,True,direct N-dim integrand has a kink; tolerance = last successive Gauss-Hermite difference
-exp12,mc_direct_vs_gauss_hermite_N4,0.02791923654729369,0.027953190160778033,0.0002256555565873989,True,tolerance MC_Z*se = 2.26e-04
-exp12,mc_conditional_vs_gauss_hermite_N4,0.027952133017482426,0.027953190160778033,3.856921551112018e-05,True,tolerance MC_Z*se = 3.86e-05
-exp12,qmc_direct_vs_gauss_hermite_N4,0.02795239143089423,0.027953190160778033,2.1354710686834753e-06,True,tolerance MC_Z*se = 2.14e-06
-exp12,qmc_conditional_vs_gauss_hermite_N4,0.02795315057580499,0.027953190160778033,2.1848640816614984e-07,True,tolerance MC_Z*se = 2.18e-07
+exp12,mc_direct_vs_gauss_hermite_N4,0.02791923654729369,0.027953190160778033,0.0002256555555874093,True,tolerance MC_Z*se + reference quadrature gap = 2.26e-04 + 1.04e-17
+exp12,mc_conditional_vs_gauss_hermite_N4,0.027952133017482426,0.027953190160778033,3.856921451113059e-05,True,tolerance MC_Z*se + reference quadrature gap = 3.86e-05 + 1.04e-17
+exp12,qmc_direct_vs_gauss_hermite_N4,0.02795239143089423,0.027953190160778033,2.135470068693884e-06,True,tolerance MC_Z*se + reference quadrature gap = 2.14e-06 + 1.04e-17
+exp12,qmc_conditional_vs_gauss_hermite_N4,0.02795315057580499,0.027953190160778033,2.1848540817655818e-07,True,tolerance MC_Z*se + reference quadrature gap = 2.18e-07 + 1.04e-17
 exp12,conditioning_variance_ratio_N4,0.029213899309143136,0.5,0.5,True,"Var(conditional)/Var(direct) = 0.0292 must lie in [0,1] (Rao-Blackwell); variance reduction factor 34.2; QMC se direct 5.3e-07, conditional 5.5e-08"
-exp12,mc_direct_vs_gauss_hermite_N5,0.04042296465803616,0.040440780539924004,0.0002668170025247107,True,tolerance MC_Z*se = 2.67e-04
-exp12,mc_conditional_vs_gauss_hermite_N5,0.04044393118471381,0.040440780539924004,5.0786110472675805e-05,True,tolerance MC_Z*se = 5.08e-05
-exp12,qmc_direct_vs_gauss_hermite_N5,0.04044101054311294,0.040440780539924004,2.0949687556603737e-06,True,tolerance MC_Z*se = 2.09e-06
-exp12,qmc_conditional_vs_gauss_hermite_N5,0.04044072450898829,0.040440780539924004,2.283906661684683e-07,True,tolerance MC_Z*se = 2.28e-07
+exp12,mc_direct_vs_gauss_hermite_N5,0.04042296465803616,0.040440780539924004,0.00026681700264380166,True,tolerance MC_Z*se + reference quadrature gap = 2.67e-04 + 1.12e-12
+exp12,mc_conditional_vs_gauss_hermite_N5,0.04044393118471381,0.040440780539924004,5.078611059176673e-05,True,tolerance MC_Z*se + reference quadrature gap = 5.08e-05 + 1.12e-12
+exp12,qmc_direct_vs_gauss_hermite_N5,0.04044101054311294,0.040440780539924004,2.094968874751305e-06,True,tolerance MC_Z*se + reference quadrature gap = 2.09e-06 + 1.12e-12
+exp12,qmc_conditional_vs_gauss_hermite_N5,0.04044072450898829,0.040440780539924004,2.2839078525939932e-07,True,tolerance MC_Z*se + reference quadrature gap = 2.28e-07 + 1.12e-12
 exp12,conditioning_variance_ratio_N5,0.036229545880629245,0.5,0.5,True,"Var(conditional)/Var(direct) = 0.0362 must lie in [0,1] (Rao-Blackwell); variance reduction factor 27.6; QMC se direct 5.2e-07, conditional 5.7e-08"
 exp12,gamma_continuity_at_K,1.000088900582341e-12,0.0,1e-09,True,|Gamma(K -/+ eps) - Gamma(K)| for eps = 1e-12 (4.108); the jump equals eps Gamma'(K) -> 0
 exp12,gamma_slope_in_unit_interval,0.0,0.0,0.0,True,"Gamma' = Phi(d2) in [0.0003, 1.0000] on a grid in [0, 2K]; value = excess outside [0, 1], 0 = satisfied"

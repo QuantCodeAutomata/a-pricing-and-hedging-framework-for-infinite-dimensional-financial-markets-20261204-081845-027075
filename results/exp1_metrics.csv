@@ -2,38 +2,38 @@ experiment,check,value,reference,tolerance,passed,note
 exp1,hs_bound_violation,0.0,0.0,1e-12,True,max ||B(x)||^2_HS/||x||^2 over random x <= C=0.05168
 exp1,hs_bound_attained,0.9999999999999998,1.0,1e-09,True,C attained at the top eigenvector of the quadratic form (bound is sharp)
 exp1,hs_constant_vs_crude_bound_violation,0.0,0.0,1e-12,True,C <= sum_k ||b_k||^2 ||Gamma_k Q^(1/2)||^2_HS * K = 0.1547
-exp1,strong_vs_ref_rate_euler,0.5210756826678441,0.5,0.25,True,"L2 error of Euler vs fine Euler reference, rate in dt"
-exp1,strong_vs_ref_rate_mild_scheme,0.532642083902877,0.5,0.25,True,L2 error of exponential Euler (mild) vs fine reference
-exp1,mild_vs_strong_rate,1.000445317531367,1.0,0.15,True,"L2 distance Euler vs exponential Euler on the same paths, rate"
-exp1,mild_reconstruction_rate,1.000067563145827,1.0,0.15,True,"S(T)x+sum S(T-t_n)(F dt+B dW) along the Euler path vs Euler X_T, rate"
-exp1,weak_form_rate_mild_path,1.001830746996568,1.0,0.15,True,"RMS residual of (2.3) on exponential-Euler paths, rate"
-exp1,weak_form_telescoping_euler,1.9345619036815098e-15,0.0,1e-10,True,Euler path satisfies the discretised (2.3) up to rounding
+exp1,strong_vs_ref_rate_euler,0.5198012775446922,0.5,0.25,True,"L2 error of Euler vs fine Euler reference, rate in dt"
+exp1,strong_vs_ref_rate_mild_scheme,0.5312522613087844,0.5,0.25,True,L2 error of exponential Euler (mild) vs fine reference
+exp1,mild_vs_strong_rate,1.000439968016743,1.0,0.15,True,"L2 distance Euler vs exponential Euler on the same paths, rate"
+exp1,mild_reconstruction_rate,1.000053465687884,1.0,0.15,True,"S(T)x+sum S(T-t_n)(F dt+B dW) along the Euler path vs Euler X_T, rate"
+exp1,weak_form_rate_mild_path,1.0018028162161057,1.0,0.15,True,"RMS residual of (2.3) on exponential-Euler paths, rate"
+exp1,weak_form_telescoping_euler,1.9311991440877858e-15,0.0,1e-10,True,Euler path satisfies the discretised (2.3) up to rounding
 exp1,monotone_decrease_in_dt_em_vs_ref,0.0,0.0,0.0,True,number of increases when dt is halved
 exp1,monotone_decrease_in_dt_em_vs_exp,0.0,0.0,0.0,True,number of increases when dt is halved
 exp1,monotone_decrease_in_dt_mild_vs_em,0.0,0.0,0.0,True,number of increases when dt is halved
 exp1,monotone_decrease_in_dt_weak_exp,0.0,0.0,0.0,True,number of increases when dt is halved
-exp1,girsanov_E_P[dQ/dP]=1,0.9977095951068994,1.0,0.008445834109005509,True,tolerance MC_Z*se (2.6)
-exp1,girsanov_mean_WQ_max_z,2.2579839943753823,0.0,4.0,True,E^P[L W^Q_T]=0 per coordinate (2.7)
-exp1,girsanov_cov_WQ_max_z,1.8162535402400597,0.0,4.0,True,E^P[L W^Q_j W^Q_k]=lam_j delta_jk T (2.7)
-exp1,girsanov_KS_min_neglog10_p,0.8478088007104853,0.0,3.0,True,"weighted KS of W^Q_T projections vs N(0,1): min p=0.142, accept p > 0.001"
-exp1,martingale_E_Q[S(-t)X_t]=x_max_z,1.5714671920216015,0.0,4.0,True,"direct Q simulation, all components and 4 times (2.10)"
-exp1,martingale_conditional_slope_max_z,1.2834826882266104,0.0,4.0,True,regression of S(-T)X_T on S(-T/2)X_T/2: slope 1 (2.10)
-exp1,martingale_conditional_intercept_max_z,1.1919895034857777,0.0,4.0,True,same regression: intercept 0
-exp1,martingale_conditional_bins_max_z,2.052972144140002,0.0,4.0,True,"E[S(-T)X_T - S(-s)X_s | quantile bin of S(-s)X_s]=0, 5 bins"
-exp1,importance_sampling_E_P[L S(-T)X_T]=x_max_z,1.53563421730938,0.0,4.0,True,(2.5)-(2.6)
-exp1,importance_sampling_vs_direct_Q_max_z,1.3272695126159826,0.0,4.0,True,difference of the P-weighted and the direct Q estimator over combined standard error
+exp1,girsanov_E_P[dQ/dP]=1,1.0000355929174856,1.0,0.0026900343547627127,True,tolerance MC_Z*se (2.6)
+exp1,girsanov_mean_WQ_max_z,2.4885528840887825,0.0,4.0,True,E^P[L W^Q_T]=0 per coordinate (2.7)
+exp1,girsanov_cov_WQ_max_z,1.9091079420587205,0.0,4.0,True,E^P[L W^Q_j W^Q_k]=lam_j delta_jk T (2.7)
+exp1,girsanov_KS_min_neglog10_p,0.6153733605626143,0.0,3.0,True,"weighted KS of W^Q_T projections vs N(0,1): min p=0.242, accept p > 0.001"
+exp1,martingale_E_Q[S(-t)X_t]=x_max_z,1.594073870246349,0.0,4.0,True,"direct Q simulation, all components and 4 times (2.10)"
+exp1,martingale_conditional_slope_max_z,1.186582097255401,0.0,4.0,True,regression of S(-T)X_T on S(-T/2)X_T/2: slope 1 (2.10)
+exp1,martingale_conditional_intercept_max_z,1.1640446591998772,0.0,4.0,True,same regression: intercept 0
+exp1,martingale_conditional_bins_max_z,2.004104477542361,0.0,4.0,True,"E[S(-T)X_T - S(-s)X_s | quantile bin of S(-s)X_s]=0, 5 bins"
+exp1,importance_sampling_E_P[L S(-T)X_T]=x_max_z,0.1464250986608347,0.0,4.0,True,(2.5)-(2.6)
+exp1,importance_sampling_vs_direct_Q_max_z,0.49178643587877674,0.0,4.0,True,difference of the P-weighted and the direct Q estimator over combined standard error
 exp1,pinv_N12_M6_min_rank,6.0,6.0,0.0,True,"rank B(X_t) = min(N,M) at all sampled states"
-exp1,pinv_N12_M6_Btheta_hat_eq_F,4.191316424940474e-15,0.0,1e-09,True,relative residual ||B theta_hat - F||/||F||
-exp1,pinv_N12_M6_norm_not_larger,4.440892098500626e-16,0.0,1e-12,True,max ||theta_hat|| - ||theta|| (minimal-norm solution)
+exp1,pinv_N12_M6_Btheta_hat_eq_F,3.67510691484804e-15,0.0,1e-09,True,relative residual ||B theta_hat - F||/||F||
+exp1,pinv_N12_M6_norm_not_larger,5.551115123125783e-16,0.0,1e-12,True,max ||theta_hat|| - ||theta|| (minimal-norm solution)
 exp1,pinv_N12_M6_estimate_in_range_Bt,0.0,0.0,1e-09,True,kernel component of theta_hat relative to ||theta||
-exp1,pinv_N12_M6_exact_recovery_U,6.942697155427503e-15,0.0,1e-08,True,B injective: ||theta_hat - theta||/||theta|| (U-coordinates)
-exp1,pinv_N12_M6_exact_recovery_U0,2.089585862836033e-15,0.0,1e-06,True,B injective on U0 (columns scaled by sqrt(lam_j))
+exp1,pinv_N12_M6_exact_recovery_U,5.478893318838522e-15,0.0,1e-08,True,B injective: ||theta_hat - theta||/||theta|| (U-coordinates)
+exp1,pinv_N12_M6_exact_recovery_U0,2.0882258174571203e-15,0.0,1e-06,True,B injective on U0 (columns scaled by sqrt(lam_j))
 exp1,pinv_N4_M10_min_rank,4.0,4.0,0.0,True,"rank B(X_t) = min(N,M) at all sampled states"
-exp1,pinv_N4_M10_Btheta_hat_eq_F,3.4223192046792733e-15,0.0,1e-09,True,relative residual ||B theta_hat - F||/||F||
+exp1,pinv_N4_M10_Btheta_hat_eq_F,4.2708450453313954e-15,0.0,1e-09,True,relative residual ||B theta_hat - F||/||F||
 exp1,pinv_N4_M10_norm_not_larger,0.0,0.0,1e-12,True,max ||theta_hat|| - ||theta|| (minimal-norm solution)
-exp1,pinv_N4_M10_estimate_in_range_Bt,3.422680924660308e-16,0.0,1e-09,True,kernel component of theta_hat relative to ||theta||
-exp1,pinv_N4_M10_unrecovered_equals_kernel_part,4.269227015016555e-16,0.0,1e-09,True,||theta - theta_hat|| = ||P_ker(B) theta|| (independent null-space projection)
-exp1,pinv_N4_M10_kernel_component_nonzero,1.0,1.0,0.0,True,"B not injective: theta not recovered, min relative error 0.749"
-exp1,truncation_N_monotone_decrease,0.0,0.0,0.0,True,"L2 error vs N: 6.01e-01, 4.46e-01, 3.04e-01, 1.77e-01, 0.00e+00 (zero at the reference size)"
-exp1,truncation_M_monotone_decrease,0.0,0.0,0.0,True,"L2 error vs M: 1.19e-01, 9.67e-02, 7.68e-02, 4.80e-02, 0.00e+00 (zero at the reference size)"
-exp1,path_convergence_rate,-0.5006249746631658,-0.5,0.1,True,log-log slope of the Monte Carlo standard error vs number of paths
+exp1,pinv_N4_M10_estimate_in_range_Bt,3.03953440812653e-16,0.0,1e-09,True,kernel component of theta_hat relative to ||theta||
+exp1,pinv_N4_M10_unrecovered_equals_kernel_part,5.336533768770694e-16,0.0,1e-09,True,||theta - theta_hat|| = ||P_ker(B) theta|| (independent null-space projection)
+exp1,pinv_N4_M10_kernel_component_nonzero,1.0,1.0,0.0,True,"B not injective: theta not recovered, min relative error 0.746"
+exp1,truncation_N_monotone_decrease,0.0,0.0,0.0,True,"L2 error vs N: 6.02e-01, 4.46e-01, 3.04e-01, 1.77e-01, 0.00e+00 (zero at the reference size)"
+exp1,truncation_M_monotone_decrease,0.0,0.0,0.0,True,"L2 error vs M: 1.20e-01, 9.73e-02, 7.72e-02, 4.81e-02, 0.00e+00 (zero at the reference size)"
+exp1,path_convergence_rate,-0.4989558829396794,-0.5,0.1,True,log-log slope of the Monte Carlo standard error vs number of paths

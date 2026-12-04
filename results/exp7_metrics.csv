@@ -1,23 +1,23 @@
 experiment,check,value,reference,tolerance,passed,note
-exp7,clark_ocone_closed_form_Z_max_z,2.349922448535847,0.0,4.0,True,"Z^i(s) = e^(-r_i s) D_xV_i sqrt(lam_i) X^i_s vs E[e^(-r_i T) g_i'(X^i_T) sqrt(lam_i) X^i_T | F_s]; 24 (claim,s,state) cells x 6 coordinates"
-exp7,ito_isometry_call_max_z,2.259209904224708,0.0,4.0,True,"E int ||Z||^2 ds = 0.031757 vs sum e^(-2rT)Var = 0.031783, 32 coordinates"
-exp7,ito_isometry_linear_poly_max_z,1.9635934531264303,0.0,4.0,True,"E int ||Z||^2 ds = 0.04594 vs sum e^(-2rT)Var = 0.045898, 32 coordinates"
-exp7,ito_isometry_linear_geo_max_z,3.0165830338160577,0.0,4.0,True,"E int ||Z||^2 ds = 0.010914 vs sum e^(-2rT)Var = 0.010912, 32 coordinates"
-exp7,ito_isometry_incomplete_max_z,1.8890520129569912,0.0,4.0,True,"E int ||Z||^2 ds = 0.10028 vs sum e^(-2rT)Var = 0.1003, 32 coordinates"
-exp7,T_R_equals_Z_rel_error_max,2.082158656404592e-16,0.0,1e-09,True,"||T R - Z||_F/||Z||_F, T = Z (R*R)^-1 R*, N = 128, all truncations n, 4 states each"
-exp7,phi_equals_BS_delta_max_abs_error,4.440892098500626e-16,0.0,1e-09,True,phi = S(s) T(s) on U0^n equals diag(D_xV_i) (solves (3.10)); zero for i > n
+exp7,clark_ocone_closed_form_Z_max_z,3.1381203427648185,0.0,4.0,True,"Z^i(s) = e^(-r_i s) D_xV_i sqrt(lam_i) X^i_s vs E[e^(-r_i T) g_i'(X^i_T) sqrt(lam_i) X^i_T | F_s]; 24 (claim,s,state) cells x 6 coordinates"
+exp7,ito_isometry_call_max_z,2.0945604303434027,0.0,4.0,True,"E int ||Z||^2 ds = 0.031771 vs sum e^(-2rT)Var = 0.031783, 32 coordinates"
+exp7,ito_isometry_linear_poly_max_z,1.3191705107504743,0.0,4.0,True,"E int ||Z||^2 ds = 0.045909 vs sum e^(-2rT)Var = 0.045898, 32 coordinates"
+exp7,ito_isometry_linear_geo_max_z,2.0932741077942882,0.0,4.0,True,"E int ||Z||^2 ds = 0.010914 vs sum e^(-2rT)Var = 0.010912, 32 coordinates"
+exp7,ito_isometry_incomplete_max_z,2.092710397221099,0.0,4.0,True,"E int ||Z||^2 ds = 0.1003 vs sum e^(-2rT)Var = 0.1003, 32 coordinates"
+exp7,T_R_equals_Z_rel_error_max,1.8478841588042972e-16,0.0,1e-09,True,"||T R - Z||_F/||Z||_F, T = Z (R*R)^-1 R*, N = 1000, all truncations n, 4 states each"
+exp7,phi_equals_BS_delta_max_abs_error,6.661338147750939e-16,0.0,1e-09,True,phi = S(s) T(s) on U0^n equals diag(D_xV_i) (solves (3.10)); zero for i > n
 exp7,T_depends_only_on_X^n_max_change,0.0,0.0,1e-12,True,T(s) unchanged when coordinates i > n of X_s are perturbed (deterministic function of X^n_s)
-exp7,theta_3.15_identity_V=phiX+theta_B_rel_error,4.124515566722251e-16,0.0,1e-12,True,"theta h = <h,B_t>/||B_t||^2 (V - phi X) gives theta B_t = V - phi X"
-exp7,theta_3.15_operator_norm_rel_error,5.48874065708938e-16,0.0,1e-09,True,||theta||_{L(H)} = ||V - phi X|| / ||B_t||
-exp7,incompleteness_phi_norm_matches_n^p_max_rel_error,2.220446049250313e-16,0.0,1e-09,True,numerical ||phi^n||_L(H) from (3.27) vs closed form max_i c_i = n^0.3
-exp7,incompleteness_phi_norm_loglog_slope,0.2999999999999999,0.3,0.01,True,||phi^n|| ~ n^p diverges
+exp7,theta_3.15_identity_V=phiX+theta_B_rel_error,8.217209846559283e-16,0.0,1e-12,True,"theta h = <h,B_t>/||B_t||^2 (V - phi X) gives theta B_t = V - phi X"
+exp7,theta_3.15_operator_norm_rel_error,4.002754574428014e-16,0.0,1e-09,True,||theta||_{L(H)} = ||V - phi X|| / ||B_t||
+exp7,incompleteness_phi_norm_matches_n^p_max_rel_error,4.440892098500626e-16,0.0,1e-09,True,numerical ||phi^n||_L(H) from (3.27) vs closed form max_i c_i = n^0.3
+exp7,incompleteness_phi_norm_loglog_slope,0.30000000000000004,0.3,0.01,True,||phi^n|| ~ n^p diverges
 exp7,incompleteness_phi_norm_nondecreasing,0.0,0.0,0.0,True,number of decreases of ||phi^n|| in n
-exp7,incompleteness_phi_norm_growth_factor,4.28709385014517,4.2870938501451725,1e-06,True,||phi^N||/||phi^1|| = N^p for N = 128
+exp7,incompleteness_phi_norm_growth_factor,7.943282347242813,7.943282347242814,1e-06,True,||phi^N||/||phi^1|| = N^p for N = 1000
 exp7,bounded_phi_call_max_norm_excess_over_1,4.440892098500626e-16,0.0,1e-09,True,"sup_n ||phi^n|| = 1.0000 <= 1 (diag(D_xV_i), Black-Scholes delta or a_i <= 1): attainable with bounded phi"
 exp7,bounded_phi_linear_poly_max_norm_excess_over_1,2.220446049250313e-16,0.0,1e-09,True,"sup_n ||phi^n|| = 1.0000 <= 1 (diag(D_xV_i), Black-Scholes delta or a_i <= 1): attainable with bounded phi"
 exp7,bounded_phi_linear_geo_max_norm_excess_over_1,0.0,0.0,1e-09,True,"sup_n ||phi^n|| = 0.5000 <= 1 (diag(D_xV_i), Black-Scholes delta or a_i <= 1): attainable with bounded phi"
-exp7,L2_error_xi_n_closed_form_vs_MC_max_z,2.0910693012292816,0.0,4.0,True,"E||xi^n - xi||^2 = sum_(i>n) Var(xi^i) vs Monte Carlo (100000 paths), all claims, n < 32"
-exp7,conditional_expectation_xi_n_orthogonality_max_z,1.249076968304153,0.0,4.0,True,E[(xi^i - E xi^i) f(X^1_T..X^4_T)] = 0 for i > 4: coordinates driven by omitted noise are independent of F^4_T (3.35)
+exp7,L2_error_xi_n_closed_form_vs_MC_max_z,1.920879550534226,0.0,4.0,True,"E||xi^n - xi||^2 = sum_(i>n) Var(xi^i) vs Monte Carlo (400000 paths), all claims, n < 32"
+exp7,conditional_expectation_xi_n_orthogonality_max_z,1.31779266565132,0.0,4.0,True,E[(xi^i - E xi^i) f(X^1_T..X^4_T)] = 0 for i > 4: coordinates driven by omitted noise are independent of F^4_T (3.35)
 exp7,asymptotic_completeness_call_strictly_decreasing,0.0,0.0,0.0,True,E||xi^n - xi||^2 for n = 1..1024: 1.307e-02 -> 3.983e-05 (infinite market proxy with 1000000 coordinates)
 exp7,asymptotic_completeness_call_decay_exponent,-0.9974574000046087,-1.0,0.05,True,log-log slope of the tail sum for 64 <= n <= 1024 vs the exponent implied by lam_i ~ i^-2 and the claim weights (tail ~ n^(1-2*power))
 exp7,asymptotic_completeness_linear_poly_strictly_decreasing,0.0,0.0,0.0,True,E||xi^n - xi||^2 for n = 1..1024: 5.192e-03 -> 4.860e-10 (infinite market proxy with 1000000 coordinates)
@@ -25,22 +25,22 @@ exp7,asymptotic_completeness_linear_poly_decay_exponent,-2.4935795558585983,-2.5
 exp7,asymptotic_completeness_linear_geo_strictly_decreasing,0.0,0.0,0.0,True,E||xi^n - xi||^2 for n = 1..1024: 7.237e-04 -> 0.000e+00 (infinite market proxy with 1000000 coordinates)
 exp7,asymptotic_completeness_incomplete_strictly_decreasing,0.0,0.0,0.0,True,E||xi^n - xi||^2 for n = 1..1024: 8.567e-02 -> 6.007e-03 (infinite market proxy with 1000000 coordinates)
 exp7,asymptotic_completeness_incomplete_decay_exponent,-0.4133600238052733,-0.4,0.03,True,log-log slope of the tail sum for 64 <= n <= 1024 vs the exponent implied by lam_i ~ i^-2 and the claim weights (tail ~ n^(1-2*power))
-exp7,replication_call_mild_rate,0.4859864557182839,0.5,0.1,True,log-log slope of E||V^n_T - xi^n||_H^{1/2} vs rebalancing step (n = 8); error 0.0327 -> 0.00604
+exp7,replication_call_mild_rate,0.48918614034606517,0.5,0.1,True,log-log slope of E||V^n_T - xi^n||_H^{1/2} vs rebalancing step (n = 8); error 0.0328 -> 0.00603
 exp7,replication_call_mild_monotone,0.0,0.0,0.0,True,number of increases of the replication error when the step is halved
-exp7,replication_call_mild_mean_error_max_z,1.8013014225795019,0.0,4.0,True,E[V^n_T - xi^n] = 0 per coordinate and step count
-exp7,replication_call_bank_rate,0.48515038341286715,0.5,0.1,True,log-log slope of E||V^n_T - xi^n||_H^{1/2} vs rebalancing step (n = 8); error 0.0280 -> 0.00525
+exp7,replication_call_mild_mean_error_max_z,1.8480761410029822,0.0,4.0,True,E[V^n_T - xi^n] = 0 per coordinate and step count
+exp7,replication_call_bank_rate,0.48701135948645125,0.5,0.1,True,log-log slope of E||V^n_T - xi^n||_H^{1/2} vs rebalancing step (n = 8); error 0.0278 -> 0.00514
 exp7,replication_call_bank_monotone,0.0,0.0,0.0,True,number of increases of the replication error when the step is halved
-exp7,replication_call_bank_mean_error_max_z,2.453221542790807,0.0,4.0,True,E[V^n_T - xi^n] = 0 per coordinate and step count
-exp7,replication_linear_poly_mild_rate,0.49981465622063337,0.5,0.1,True,log-log slope of E||V^n_T - xi^n||_H^{1/2} vs rebalancing step (n = 8); error 0.0103 -> 0.00183
+exp7,replication_call_bank_mean_error_max_z,2.4267622900952923,0.0,4.0,True,E[V^n_T - xi^n] = 0 per coordinate and step count
+exp7,replication_linear_poly_mild_rate,0.4985368627675264,0.5,0.1,True,log-log slope of E||V^n_T - xi^n||_H^{1/2} vs rebalancing step (n = 8); error 0.0103 -> 0.00183
 exp7,replication_linear_poly_mild_monotone,0.0,0.0,0.0,True,number of increases of the replication error when the step is halved
-exp7,replication_linear_poly_mild_mean_error_max_z,2.432711327662043,0.0,4.0,True,E[V^n_T - xi^n] = 0 per coordinate and step count
-exp7,replication_linear_poly_bank_exact,7.511084417076654e-16,0.0,1e-12,True,"linear claim: delta = a_i is constant, the self-financing hedge replicates exactly"
-exp7,replication_total_error_V^n_T_vs_xi_decreasing_in_n,0.0,0.0,0.0,True,"E||V^n_T - xi||^2 = replication^2 + tail at finest step, n = [1, 2, 4, 8]: 1.38e-02, 8.90e-03, 4.36e-03, 3.65e-05"
-exp7,theorem3.7_shift_matches_closed_form_max_rel_error,2.775557561562891e-16,0.0,1e-08,True,eta_j = (mu_j - r_j)/sqrt(lam_j) (Eq. 4.11) solves B(X)theta = F(X) = (M-A)X in every truncation
-exp7,theorem3.7_least_squares_residual_max,1.664258559500535e-16,0.0,1e-10,True,||R eta - F||/||F||
+exp7,replication_linear_poly_mild_mean_error_max_z,2.8667872226705886,0.0,4.0,True,E[V^n_T - xi^n] = 0 per coordinate and step count
+exp7,replication_linear_poly_bank_exact,7.574498619625459e-16,0.0,1e-12,True,"linear claim: delta = a_i is constant, the self-financing hedge replicates exactly"
+exp7,replication_total_error_V^n_T_vs_xi_decreasing_in_n,0.0,0.0,0.0,True,"E||V^n_T - xi||^2 = replication^2 + tail at finest step, n = [1, 2, 4, 8]: 1.38e-02, 8.90e-03, 4.36e-03, 3.63e-05"
+exp7,theorem3.7_shift_matches_closed_form_max_rel_error,1.3877787807814454e-16,0.0,1e-08,True,eta_j = (mu_j - r_j)/sqrt(lam_j) (Eq. 4.11) solves B(X)theta = F(X) = (M-A)X in every truncation
+exp7,theorem3.7_least_squares_residual_max,1.4689719713741834e-16,0.0,1e-10,True,||R eta - F||/||F||
 exp7,theorem3.7_kernel_dimension_max,0.0,0.0,0.0,True,R = B(X^n)|U0^n injective: shift unique
-exp7,theorem3.7_T_R_equals_Z_random_Z_max_rel_error,1.260138365816556e-16,0.0,1e-08,True,every (random) Z attainable in the truncated markets: complete
+exp7,theorem3.7_T_R_equals_Z_random_Z_max_rel_error,2.1177688353269649e-16,0.0,1e-08,True,every (random) Z attainable in the truncated markets: complete
 exp7,theorem3.7_equivalence_complete_iff_unique_shift,1.0,1.0,0.0,True,per truncation: (ker R trivial) <=> (T R = Z solvable for random Z) <=> (shift equation solvable)
 exp7,theorem3.7_contrast_more_noise_than_assets_kernel_dim,4.0,4.0,0.0,True,"4 assets, 8 noise sources: R not injective"
 exp7,theorem3.7_contrast_shift_not_unique,0.0,0.0,1e-12,True,eta + k solves the shift equation for every k in ker R (residual unchanged): theta not unique
-exp7,theorem3.7_contrast_Z_not_attainable,1.0,1.0,0.0,True,random Z not of the form phi R: relative defect 0.75; incomplete market
+exp7,theorem3.7_contrast_Z_not_attainable,1.0,1.0,0.0,True,random Z not of the form phi R: relative defect 0.67; incomplete market

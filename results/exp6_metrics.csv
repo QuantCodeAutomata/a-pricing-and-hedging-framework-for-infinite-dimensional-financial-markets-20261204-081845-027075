@@ -9,33 +9,33 @@ exp6,order_cone_iff_order,0.0,0.0,0.0,True,violations among 300 random integer v
 exp6,order_positive_negative_parts,0.0,0.0,0.0,True,violations among 300 random integer vectors / chains
 exp6,order_arbitrage_indicator_known_cases,0.0,0.0,0.0,True,violations among 300 random integer vectors / chains
 exp6,order_leq_pairs_exercised,1.0,1.0,0.0,True,the order relation holds for 45 random pairs and 300 chains
-exp6,dense_const_r_arbitrage_count,0.0,0.0,0.0,True,"12 nonzero portfolios, 4000 paths: V_T in H_+ on all paths with a nonzero value (3.1)"
+exp6,dense_const_r_arbitrage_count,0.0,0.0,0.0,True,"250 nonzero portfolios, 100000 paths: V_T in H_+ on all paths with a nonzero value (3.1)"
 exp6,dense_const_r_trivial_portfolios,4.0,4.0,0.0,True,only the portfolios phi = 0 have V_T = 0 on all paths (the only element of H_+ with zero mean)
-exp6,dense_const_r_max_cp_upper_P_cone,0.07748992142720186,0.0,0.9,True,"max over nonzero portfolios of the Clopper-Pearson upper bound of P(V_T in H_+): below 1, so V_T in H_+ a.s. fails"
-exp6,dense_const_r_min_cp_lower_P_violation,0.9225100785727981,1.0,0.999,True,min over nonzero portfolios of the Clopper-Pearson lower bound of P(V_T not in H_+) is >= 1e-3
-exp6,dense_const_r_mean_V_T_zero,1.6944039214361206,0.0,4.880959719160643,True,"max |z| of the per-coordinate sample mean of V_T over 60 (portfolio, coordinate) pairs; S(-T) is diagonal and invertible so S(-T)E[V_T] = 0 is the same statement (3.6)"
+exp6,dense_const_r_max_cp_upper_P_cone,0.26529765476495304,0.0,0.9,True,"max over nonzero portfolios of the Clopper-Pearson upper bound of P(V_T in H_+): below 1, so V_T in H_+ a.s. fails"
+exp6,dense_const_r_min_cp_lower_P_violation,0.734702345235047,1.0,0.999,True,min over nonzero portfolios of the Clopper-Pearson lower bound of P(V_T not in H_+) is >= 1e-3
+exp6,dense_const_r_mean_V_T_zero,3.9526558265304725,0.0,5.44892917155696,True,"max |z| of the per-coordinate sample mean of V_T over 1250 (portfolio, coordinate) pairs; S(-T) is diagonal and invertible so S(-T)E[V_T] = 0 is the same statement (3.6)"
 exp6,dense_const_r_sign_balance_violations,0.0,0.0,0.0,True,"(portfolio, coordinate) pairs with E[V^+] = 0 or E[V^-] = 0 although V is not identically 0"
-exp6,dense_const_r_conditional_martingale,3.3322404113786726,0.0,5.015901373155198,True,max |z| of E[S(-T)V_T - S(-T/2)V_T/2 | Y_(T/2) quintile] over 120 tests
+exp6,dense_const_r_conditional_martingale,2.454167470734801,0.0,5.015901373155198,True,max |z| of E[S(-T)V_T - S(-T/2)V_T/2 | Y_(T/2) quintile] over 120 tests
 exp6,dense_const_r_initial_value_zero,0.0,0.0,1e-14,True,V_0 = phi_0 X_0 + theta_0 B_0 = 0 for the self-financing bank holding
-exp6,diagonal_nonconst_r_arbitrage_count,0.0,0.0,0.0,True,"12 nonzero portfolios, 4000 paths: V_T in H_+ on all paths with a nonzero value (3.1)"
+exp6,diagonal_nonconst_r_arbitrage_count,0.0,0.0,0.0,True,"250 nonzero portfolios, 100000 paths: V_T in H_+ on all paths with a nonzero value (3.1)"
 exp6,diagonal_nonconst_r_trivial_portfolios,4.0,4.0,0.0,True,only the portfolios phi = 0 have V_T = 0 on all paths (the only element of H_+ with zero mean)
-exp6,diagonal_nonconst_r_max_cp_upper_P_cone,0.04835709450502577,0.0,0.9,True,"max over nonzero portfolios of the Clopper-Pearson upper bound of P(V_T in H_+): below 1, so V_T in H_+ a.s. fails"
-exp6,diagonal_nonconst_r_min_cp_lower_P_violation,0.9516429054949742,1.0,0.999,True,min over nonzero portfolios of the Clopper-Pearson lower bound of P(V_T not in H_+) is >= 1e-3
-exp6,diagonal_nonconst_r_mean_V_T_zero,1.7446502850485346,0.0,4.880959719160643,True,"max |z| of the per-coordinate sample mean of V_T over 60 (portfolio, coordinate) pairs; S(-T) is diagonal and invertible so S(-T)E[V_T] = 0 is the same statement (3.6)"
+exp6,diagonal_nonconst_r_max_cp_upper_P_cone,0.19232487794548653,0.0,0.9,True,"max over nonzero portfolios of the Clopper-Pearson upper bound of P(V_T in H_+): below 1, so V_T in H_+ a.s. fails"
+exp6,diagonal_nonconst_r_min_cp_lower_P_violation,0.8076751220545135,1.0,0.999,True,min over nonzero portfolios of the Clopper-Pearson lower bound of P(V_T not in H_+) is >= 1e-3
+exp6,diagonal_nonconst_r_mean_V_T_zero,3.405240628521507,0.0,5.44892917155696,True,"max |z| of the per-coordinate sample mean of V_T over 1250 (portfolio, coordinate) pairs; S(-T) is diagonal and invertible so S(-T)E[V_T] = 0 is the same statement (3.6)"
 exp6,diagonal_nonconst_r_sign_balance_violations,0.0,0.0,0.0,True,"(portfolio, coordinate) pairs with E[V^+] = 0 or E[V^-] = 0 although V is not identically 0"
-exp6,diagonal_nonconst_r_conditional_martingale,3.5324688289729913,0.0,5.015901373155198,True,max |z| of E[S(-T)V_T - S(-T/2)V_T/2 | Y_(T/2) quintile] over 120 tests
+exp6,diagonal_nonconst_r_conditional_martingale,3.1269108670885415,0.0,5.015901373155198,True,max |z| of E[S(-T)V_T - S(-T/2)V_T/2 | Y_(T/2) quintile] over 120 tests
 exp6,diagonal_nonconst_r_initial_value_zero,0.0,0.0,1e-14,True,V_0 = phi_0 X_0 + theta_0 B_0 = 0 for the self-financing bank holding
 exp6,S_T_invertible,2.220446049250313e-16,0.0,1e-14,True,S(T) S(-T) = I for the semigroups exp(T A) of both markets (matrix exponentials)
-exp6,mechanism_projector_annihilates_range,4.848406847391791e-16,0.0,1e-12,True,max |B(x)^T P| over 200 states: P projects onto ker B(x)^* (dimension 3)
-exp6,mechanism_projector_idempotent_symmetric,1.0130785099704553e-15,0.0,1e-12,True,"max |P^2 - P|, |P - P^T| over the same states"
-exp6,mechanism_nonpositive_drift_paths,0.0,0.0,0.0,True,"paths with int ||P F||^2 ds <= 0; min 0.05796, mean 0.1244 (F outside range)"
-exp6,mechanism_drift_nonzero_z,1.0,1.0,0.0,True,z-test of a nonzero mean drift: z = 117.6 > MC_Z
-exp6,mechanism_stochastic_part_zero,3.8012128167341785e-16,0.0,1e-12,True,"max over paths of the discounted stochastic gain <phi, S(-s) B(X) dW>: phi = S P F annihilates B"
+exp6,mechanism_projector_annihilates_range,4.778216788711347e-16,0.0,1e-12,True,max |B(x)^T P| over 200 states: P projects onto ker B(x)^* (dimension 3)
+exp6,mechanism_projector_idempotent_symmetric,1.27675647831893e-15,0.0,1e-12,True,"max |P^2 - P|, |P - P^T| over the same states"
+exp6,mechanism_nonpositive_drift_paths,0.0,0.0,0.0,True,"paths with int ||P F||^2 ds <= 0; min 0.1992, mean 0.4082 (F outside range)"
+exp6,mechanism_drift_nonzero_z,1.0,1.0,0.0,True,z-test of a nonzero mean drift: z = 561.0 > MC_Z
+exp6,mechanism_stochastic_part_zero,7.062696239477917e-16,0.0,1e-12,True,"max over paths of the discounted stochastic gain <phi, S(-s) B(X) dW>: phi = S P F annihilates B"
 exp6,mechanism_arbitrage_event_frequency,1.0,1.0,0.0,True,V_T = (discounted gain) e_1 in H_+ \ {0} on every path: arbitrage when F is not in the range
-exp6,mechanism_gain_equals_drift_integral,0.0015331658565108496,0.0,0.01,True,"relative gap between the discounted gain sum <phi_k, Y_{k+1} - Y_k> of the Euler states and the drift integral (first-order in dt, see the order row)"
-exp6,control_in_range_drift_zero,1.7229959397551882e-16,0.0,1e-12,True,"F(x) = B(x) v in range B(x): P F = 0, no drift (removable by a Girsanov shift)"
-exp6,control_in_range_projection_fraction,6.118182525296424e-16,0.0,1e-12,True,mean ||P F|| / ||F||
-exp6,mechanism_gain_gap_order,1.0033876832975335,1.0,0.15,True,observed order of |gain - drift integral| in dt between 25 and 80 Euler steps
+exp6,mechanism_gain_equals_drift_integral,0.00042240294414873803,0.0,0.01,True,"relative gap between the discounted gain sum <phi_k, Y_{k+1} - Y_k> of the Euler states and the drift integral (first-order in dt, see the order row)"
+exp6,control_in_range_drift_zero,6.596599584058906e-17,0.0,1e-12,True,"F(x) = B(x) v in range B(x): P F = 0, no drift (removable by a Girsanov shift)"
+exp6,control_in_range_projection_fraction,5.875807342170034e-16,0.0,1e-12,True,mean ||P F|| / ||F||
+exp6,mechanism_gain_gap_order,0.9951740541234262,1.0,0.15,True,observed order of |gain - drift integral| in dt between 25 and 200 Euler steps
 exp6,range_F_in_H,1.644934066848227,1.6449340668482264,1e-09,True,sum c_i^2 -> pi^2/6 < infinity
 exp6,range_truncated_residual_zero,0.0,0.0,1e-12,True,B_n theta^n = F_n holds at each truncation
 exp6,range_shift_norm_growth,0.0,0.0,1e-12,True,||theta^n|| = sqrt(n): theta_i = c_i / s_i = 1

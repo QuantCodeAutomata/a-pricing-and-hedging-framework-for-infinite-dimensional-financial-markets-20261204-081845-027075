@@ -47,8 +47,8 @@ def _estimators(n: int, rng: np.random.Generator, n_paths: int, log2_pts: int, n
                            "direct N-dim integrand has a kink; tolerance = last successive Gauss-Hermite difference"))
     for name, (m, se) in {"mc_direct": est["mc_direct"][:2], "mc_conditional": est["mc_conditional"][:2],
                           "qmc_direct": qd, "qmc_conditional": qc}.items():
-        rows.append(metric_row(EXP, f"{name}_vs_gauss_hermite_N{n}", m, cfg.MC_Z * se + 1e-12, ref,
-                               f"tolerance MC_Z*se = {cfg.MC_Z * se:.2e}"))
+        rows.append(metric_row(EXP, f"{name}_vs_gauss_hermite_N{n}", m, cfg.MC_Z * se + last_gap_con, ref,
+                               f"tolerance MC_Z*se + reference quadrature gap = {cfg.MC_Z * se:.2e} + {last_gap_con:.2e}"))
     var_d, var_c = est["mc_direct"][2], est["mc_conditional"][2]
     rows.append(metric_row(EXP, f"conditioning_variance_ratio_N{n}", var_c / var_d, 0.5, 0.5,
                            f"Var(conditional)/Var(direct) = {var_c / var_d:.4f} must lie in [0,1] (Rao-Blackwell); "
