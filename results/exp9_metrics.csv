@@ -1,0 +1,51 @@
+experiment,check,value,reference,tolerance,passed,note
+exp9,tanh_u_gauss_hermite_vs_1d_reference,9.103828801926284e-15,0.0,1e-10,True,u^N (4.59) by tensor GH on R^4 vs one-dimensional quadrature
+exp9,tanh_dt_gauss_hermite_vs_1d_reference,9.540979117872439e-17,0.0,1e-10,True,d_t u^N by integrand (4.63) vs one-dimensional reference
+exp9,tanh_u_sobol_qmc_vs_reference,1.1679331830260085,0.0,4.0,True,"max z-score over components, MC_Z band"
+exp9,tanh_u_monte_carlo_vs_reference,1.572119165728939,0.0,4.0,True,max z-score over components (antithetic iid MC)
+exp9,tanh_dt_integrand_4_63_vs_finite_difference_in_t,1.0838319304540267e-10,0.0,1e-07,True,central difference in t of u^N with the same nodes
+exp9,tanh_dx_ax_integrand_4_67_vs_finite_difference_in_x,6.431122995254057e-13,0.0,1e-06,True,central difference of u^N along A_N x
+exp9,tanh_dxx_off_diagonal_vanishes,0.0,0.0,1e-12,True,((d_xx u^N e_i) e_i) has only the i-th coordinate (diagonal G)
+exp9,tanh_dxx_integrand_4_68_vs_finite_difference_in_x,4.458612257174366e-08,0.0,1e-05,True,second difference of u_i in x_i
+exp9,tanh_integration_by_parts_4_65,3.209238430557093e-17,0.0,1e-09,True,"max |LHS - RHS| of (4.65) over i, coordinates (tensor GH)"
+exp9,tanh_dxx_from_G2_equals_from_integration_by_parts,2.2870594307278225e-14,0.0,1e-08,True,(4.68) vs solving (4.65) for the G'' term
+exp9,tanh_kolmogorov_N_residual_4_61_gauss_hermite,7.16731067406047e-17,0.0,1e-09,True,max_j |d_t u^N - d_x u^N(A_N x) - 1/2 sum lam_i x_i^2 (d_xx u^N e_i) e_i|_j
+exp9,tanh_kolmogorov_N_residual_4_61_sobol_qmc,1.3259712728364181,0.0,4.0,True,residual integrand (4.63)-(4.67)-(4.68) averaged by QMC: max z-score
+exp9,tanh_u_N_to_u_error_below_lipschitz_tail_4_70,0.0,0.0,1e-14,True,"||u^N - u||^2 = sum_(i>N) u_i^2 <= sum_(i>N) (x_i e^(r_i t))^2 since |g'| <= 1 and E m_i = e^(r_i t) (excess over the bound, 0 = satisfied)"
+exp9,tanh_u_N_to_u_error_decay_4_70,0.0031457978711164607,0.0,0.00390625,True,"sup_t ||u^N - u|| at N = 512 over N = 1 (tolerance 2 N_first/N_last, a decay N^-1); fitted slope in log N on N >= 8: -0.99"
+exp9,tanh_dx_ax_error_below_lipschitz_tail_4_72,0.0,0.0,1e-14,True,"||d_x u^N(A_N x) - d_x u(Ax)|| <= tail of r_i x_i e^(r_i t) (excess over the bound, 0 = satisfied)"
+exp9,tanh_dx_ax_error_decay_4_72,0.013159577486323506,0.0,0.04419417382415922,True,sup_t ||d_x u^N(A_N x) - d_x u(Ax)|| at N = 512 over N = 1 (tolerance sqrt(N_first/N_last)); slope -0.67 (r_i grows along the grid)
+exp9,tanh_second_derivative_sum_decay_4_74,1.7630815786868627e-15,0.0,0.001,True,sup_t ||sum_(i<=N) - sum_(i<inf)|| at N = 512 over N = 1
+exp9,tanh_second_derivative_series_absolutely_convergent,7.900984801448903e-16,0.0,0.001,True,share of sum_i lam_i x_i^2 |((d_xx u e_i)e_i)| carried by i > 512 (max over the t-grid)
+exp9,tanh_limit_equation_4_75_residual,6.011533951962934e-17,0.0,1e-09,True,max_t ||d_t u - d_x u(Ax) - 1/2 sum lam_i x_i^2 (d_xx u e_i)e_i|| over 2048 coordinates
+exp9,tanh_truncated_equation_residual_decay,0.014181946434612118,0.0,0.04419417382415922,True,sup_t residual of the N-term equation (4.69) with u: N = 512 over N = 1
+exp9,tanh_second_derivative_G2_vs_integration_by_parts_full,5.669510634889283e-17,0.0,1e-09,True,max_t ||1/2 lam_i x_i^2 (4.68) - same term from (4.65)|| over all coordinates
+exp9,tanh_black_scholes_equation_4_76_relative_residual,1.2282607281156573e-07,0.0,0.001,True,"max_t ||d_t V + d_x V(Ax) + 1/2 sum lam_i x_i^2 d_xx V - A V|| / ||d_t V||, central differences of V (step 0.05 sigma_i in x_i); sums over 2048 coordinates"
+exp9,tanh_second_derivative_independent_of_N_4_73,7.66053886991358e-15,0.0,1e-10,True,"max over N <= 4, i <= N of |(d_xx u^N e_i)e_i - (d_xx u^4 e_i)e_i|"
+exp9,tanh_full_law_monte_carlo_vs_reference_first_32_coordinates,2.2439521389581554,0.0,4.0,True,"max z-score of u_i, i <= 32, with 50000 iid samples of the whole 2048-coordinate law"
+exp9,tanh_full_law_monte_carlo_vs_reference_l2_norm,0.8821520957539165,0.0,4.0,True,||u_MC - u|| / ||se|| over all coordinates
+exp9,call_u_gauss_hermite_vs_1d_reference,0.0006943582485454958,0.0,0.0014921914702276246,True,u^N (4.59) by tensor GH on R^4 vs one-dimensional quadrature; kink: tolerance = 2 x last successive Gauss-Hermite difference
+exp9,call_dt_gauss_hermite_vs_1d_reference,0.0006165152063679624,0.0,0.0014755131171373392,True,d_t u^N by integrand (4.63) vs one-dimensional reference; kink: tolerance = 2 x last successive Gauss-Hermite difference
+exp9,call_u_sobol_qmc_vs_reference,1.3755791681664895,0.0,4.0,True,"max z-score over components, MC_Z band"
+exp9,call_u_monte_carlo_vs_reference,0.5535379817649442,0.0,4.0,True,max z-score over components (antithetic iid MC)
+exp9,call_dt_integrand_4_63_vs_finite_difference_in_t,7.172214211426109e-12,0.0,1e-07,True,central difference in t of u^N with the same nodes
+exp9,call_dx_ax_integrand_4_67_vs_finite_difference_in_x,1.2579954439262409e-13,0.0,1e-06,True,central difference of u^N along A_N x
+exp9,call_dxx_off_diagonal_vanishes,0.0,0.0,1e-12,True,((d_xx u^N e_i) e_i) has only the i-th coordinate (diagonal G)
+exp9,call_integration_by_parts_4_65_with_bs_gamma,1.884536736656663,0.0,4.0,True,LHS of (4.65) by QMC vs lam_i t (x_i^2 d_xx u_i + x_i d_x u_i) with the closed-form Black-Scholes gamma (Dirac mass of G'')
+exp9,call_second_derivative_by_parts_vs_closed_form_gamma,1.740544082444555,0.0,4.0,True,x_i^2 (d_xx u^N e_i)e_i from (4.65) by QMC vs e^{r t} x_i^2 phi(d1)/(x_i sqrt(lam_i t)) (4.91)
+exp9,call_closed_form_gamma_vs_finite_difference_in_x,2.9638979808156887e-05,0.0,0.0001,True,relative gap of the closed-form second derivative to a second difference of the one-dimensional reference u_i (h/sigma_i)^2/12 truncation error
+exp9,call_u_closed_form_vs_reference,2.42861286636753e-16,0.0,1e-12,True,e^{r_i t} V_i (4.89) vs one-dimensional quadrature
+exp9,call_kolmogorov_N_residual_with_dirac_second_derivative,1.5289798758597997,0.0,4.0,True,"d_t u^N (4.63) - d_x u^N(A_N x) (4.67) - 1/2 lam_i x_i^2 d_xx (closed-form gamma), QMC z-score"
+exp9,call_u_N_to_u_error_below_lipschitz_tail_4_70,0.0,0.0,1e-14,True,"||u^N - u||^2 = sum_(i>N) u_i^2 <= sum_(i>N) (x_i e^(r_i t))^2 since |g'| <= 1 and E m_i = e^(r_i t) (excess over the bound, 0 = satisfied)"
+exp9,call_u_N_to_u_error_decay_4_70,0.003056431028621487,0.0,0.00390625,True,"sup_t ||u^N - u|| at N = 512 over N = 1 (tolerance 2 N_first/N_last, a decay N^-1); fitted slope in log N on N >= 8: -0.71"
+exp9,call_dx_ax_error_below_lipschitz_tail_4_72,0.0,0.0,1e-14,True,"||d_x u^N(A_N x) - d_x u(Ax)|| <= tail of r_i x_i e^(r_i t) (excess over the bound, 0 = satisfied)"
+exp9,call_dx_ax_error_decay_4_72,0.020827958803087045,0.0,0.04419417382415922,True,sup_t ||d_x u^N(A_N x) - d_x u(Ax)|| at N = 512 over N = 1 (tolerance sqrt(N_first/N_last)); slope -0.62 (r_i grows along the grid)
+exp9,call_second_derivative_sum_decay_4_74,6.937233330391718e-115,0.0,0.001,True,sup_t ||sum_(i<=N) - sum_(i<inf)|| at N = 512 over N = 1
+exp9,call_second_derivative_series_absolutely_convergent,1.2217216279849341e-115,0.0,0.001,True,share of sum_i lam_i x_i^2 |((d_xx u e_i)e_i)| carried by i > 512 (max over the t-grid)
+exp9,call_limit_equation_4_75_residual,7.057334687188671e-16,0.0,1e-09,True,max_t ||d_t u - d_x u(Ax) - 1/2 sum lam_i x_i^2 (d_xx u e_i)e_i|| over 2048 coordinates
+exp9,call_truncated_equation_residual_decay,0.002088244005339127,0.0,0.04419417382415922,True,sup_t residual of the N-term equation (4.69) with u: N = 512 over N = 1
+exp9,call_black_scholes_equation_4_76_relative_residual,1.2103916819176205e-05,0.0,0.001,True,"max_t ||d_t V + d_x V(Ax) + 1/2 sum lam_i x_i^2 d_xx V - A V|| / ||d_t V||, central differences of V (step 0.05 sigma_i in x_i); sums over 2048 coordinates"
+exp9,call_V_equals_closed_form_4_89,4.0245584642661925e-16,0.0,1e-13,True,e^{-r_i (T-t)} u_i vs x_i Phi(d1) - K_i e^{-r_i(T-t)} Phi(d2) (4.89)
+exp9,call_second_derivative_independent_of_N_4_73,2.6290081223123707e-13,0.0,1e-10,True,"max over N <= 4, i <= N of |(d_xx u^N e_i)e_i - (d_xx u^4 e_i)e_i|"
+exp9,call_full_law_monte_carlo_vs_reference_first_32_coordinates,2.1556608549426324,0.0,4.0,True,"max z-score of u_i, i <= 32, with 50000 iid samples of the whole 2048-coordinate law"
+exp9,call_full_law_monte_carlo_vs_reference_l2_norm,0.9895317320030316,0.0,4.0,True,||u_MC - u|| / ||se|| over all coordinates

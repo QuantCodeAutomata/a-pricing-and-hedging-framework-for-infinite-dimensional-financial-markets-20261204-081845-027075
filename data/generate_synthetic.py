@@ -68,3 +68,112 @@ def strikes(x0: np.ndarray, moneyness: float = 1.0) -> np.ndarray:
     """Strikes K_i = moneyness * x0_i > 0 for coordinatewise payoffs (4.84)."""
     assert moneyness > 0
     return moneyness * np.asarray(x0, dtype=float)
+
+
+def decaying_market(n_assets: int, n_noise: int, n_terms: int = 3, vol_target: float = 0.2,
+                    lam_power: float = 2.0, x_decay: float = 1.0, gamma_decay: float = 1.0,
+                    eta_scale: float = 0.5, seed: int = 7, n_max: int = 64) -> dict[str, np.ndarray]:
+    """Nested family of linear-volatility markets (same conventions as ``general_market``) for truncation studies.
+
+    Coefficients are drawn once for ``n_max`` coordinates and sliced, so the market with (N, M) is the
+    truncation of the market with (N', M') for N <= N', M <= M'. Entries decay in the asset index
+    (b_k ~ i^-x_decay, Gamma_k rows ~ i^-gamma_decay, x0_i = i^-x_decay in l^2), lam_j = 1/j^lam_power.
+    """
+    assert 2 <= n_assets <= n_max and 1 <= n_noise <= n_max
+    rng = np.random.default_rng(seed)
+    i = np.arange(1, n_max + 1, dtype=float)
+    b_full = rng.uniform(0.5, 1.5, size=(n_terms, n_max)) / i**x_decay
+    g_full = rng.normal(size=(n_terms, n_max, n_max)) / i[None, :, None]**gamma_decay
+    lam_full = 1.0 / i**lam_power
+    c0 = b_full @ (i**(-x_decay))
+    g_full *= vol_target / np.sqrt(np.sum(c0**2) * lam_full.sum())
+    j = i[:n_noise]
+    eta = eta_scale / j
+    lam = lam_full[:n_noise]
+    return {"lam": lam, "r": 0.01 + 0.07 * (i[:n_assets] - 1.0) / (n_max - 1.0), "b": b_full[:, :n_assets],
+            "Gamma": g_full[:, :n_assets, :n_noise], "theta": eta * np.sqrt(lam), "eta": eta,
+            "e": np.ones(n_assets), "x0": i[:n_assets]**(-x_decay)}
+
+
+def commutative_market(n_assets: int, n_noise: int, vol_target: float = 0.2, lam_power: float = 2.0,
+                       eta_scale: float = 0.5, seed: int = 7) -> dict[str, np.ndarray]:
+    """Linear-volatility market B(x)u = x * (C u) (K = N terms, b_k = e_k, Gamma_k = e_k (row k of C)),
+    with a dense factor matrix C, so B is non-diagonal in the noise but B(B(x)u)v is symmetric in (u, v).
+    Same keys and conventions as ``general_market``; a coordinate of B(x0) dW has volatility about ``vol_target``.
+    """
+    assert n_assets >= 2 and n_noise >= 1
+    rng = np.random.default_rng(seed)
+    j = np.arange(1, n_noise + 1, dtype=float)
+    lam = 1.0 / j**lam_power
+    c = rng.normal(0.0, vol_target / np.sqrt(lam.sum()), size=(n_assets, n_noise))
+    gamma = np.zeros((n_assets, n_assets, n_noise))
+    gamma[np.arange(n_assets), np.arange(n_assets), :] = c
+    eta = eta_scale / j
+    return {"lam": lam, "r": np.linspace(0.01, 0.08, n_assets), "b": np.eye(n_assets), "Gamma": gamma,
+            "theta": eta * np.sqrt(lam), "eta": eta, "e": np.ones(n_assets), "x0": np.ones(n_assets)}
+
+
+def cross_payoff_parameters(n: int, seed: int = 11, gain: float = 2.0) -> dict[str, np.ndarray]:
+    """Parameters of the smooth bounded Lipschitz H-valued payoff of Section 2.2 with cross-coordinate dependence,
+    G_a(x) = d_a tanh(<c, x> - k) + w_a tanh(h_a x_a - k0_a), a = 1..n, centred at x = 1 (at the money).
+
+    <c, 1> = gain, so that D_x G is a genuine full matrix; returns c, d, w, h (n,), k, k0 (scalars / n,).
+    """
+    assert n >= 2
+    rng = np.random.default_rng(seed)
+    c = rng.uniform(0.5, 1.5, size=n)
+    c *= gain / c.sum()
+    d = rng.uniform(0.5, 1.5, size=n)
+    w = rng.uniform(0.3, 0.7, size=n)
+    h = rng.uniform(1.0, 2.0, size=n)
+    return {"c": c, "d": d, "w": w, "h": h, "k": np.array(c.sum()), "k0": h.copy()}
+
+
+def diagonal_payoff_parameters(n: int, moneyness: float = 1.0, gain: float = 4.0) -> dict[str, np.ndarray]:
+    """Coordinatewise payoffs G(x) = sum_i g_i(x_i) e_i of Section 4: even coordinates are calls (x_i - K_i)^+
+    (Eq. 4.84), odd coordinates are smooth bounded Lipschitz g_i(x) = a_i tanh(gain (x - K_i)).
+
+    Returns is_call (n,) bool, strike K_i = moneyness (n,), amp a_i (n,) and gain (n,).
+    """
+    assert n >= 1
+    i = np.arange(n)
+    return {"is_call": i % 2 == 0, "strike": np.full(n, float(moneyness)), "amp": 1.0 / (1.0 + 0.25 * i),
+            "gain": np.full(n, float(gain))}
+
+
+def claim_functionals(n_assets: int) -> np.ndarray:
+    """Linear functionals a_c (2, N) of the smooth payoff G(x) = sum_c w_c softplus(<a_c, x> - K_c): the equally
+    weighted basket and an alternating-sign spread, both normalised by N."""
+    sign = np.where(np.arange(n_assets) % 2 == 0, 1.0, -1.0)
+    return np.stack([np.ones(n_assets), sign]) / n_assets
+
+
+def quadratic_claim(n_assets: int, seed: int = 11) -> tuple[np.ndarray, np.ndarray, float]:
+    """Quadratic payoff G(x) = x^T P x / 2 + q.x + c with symmetric positive-definite P (exactly priceable test claim)."""
+    rng = np.random.default_rng(seed)
+    g = rng.normal(size=(n_assets, n_assets)) / np.sqrt(n_assets)
+    return g @ g.T + 0.5 * np.eye(n_assets), rng.normal(0.0, 0.2, n_assets), 0.1
+
+
+def periodic_fields(n_modes: int, decay: float = 4.0, n_states: int = 4, seed: int = 21) -> dict[str, np.ndarray]:
+    """Smooth real fields on the circle [0, 2*pi), stored as complex Fourier coefficients of modes k = 0..n_modes.
+
+    The coefficient of mode k is ``(1+k)^(-decay)`` times a random phase (mode 0 is real); the coefficients of
+    the modes -k are the complex conjugates (real-valued fields).  Fields have unit L2 norm.  Returns ``x``
+    (n_states, n_modes+1) initial states in D(A^2) for ``decay > 2.5``, a rough state ``x_rough`` in L2 with
+    coefficients ``(1+k)^(-1)`` (not in D(A)), and the fixed vectors ``b`` (volatility functional), ``c``
+    (payoff functional) and ``d`` (payoff direction), plus directions ``h``, ``k`` for derivative checks.
+    """
+    rng = np.random.default_rng(seed)
+    k = np.arange(n_modes + 1)
+
+    def field(power: float) -> np.ndarray:
+        coef = (1.0 + k) ** (-power) * np.exp(2j * np.pi * rng.random(n_modes + 1))
+        coef[0] = coef[0].real
+        weights = np.where(k == 0, 1.0, 2.0)
+        return coef / np.sqrt(np.sum(weights * np.abs(coef) ** 2))
+
+    out = {"x": np.stack([field(decay) for _ in range(n_states)]), "x_rough": field(1.0)}
+    for name in ("b", "c", "d", "h", "k"):
+        out[name] = field(decay)
+    return out

@@ -1,0 +1,36 @@
+experiment,check,value,reference,tolerance,passed,note
+exp12,gauss_hermite_conditional_converged_N4,0.027953190160778022,0.027953190160778033,1e-08,True,smooth (N-1)-dim integrand: last two node counts agree (4.107)
+exp12,gauss_hermite_direct_vs_conditional_N4,0.02796978592803311,0.027953190160778033,0.0002096162701935196,True,direct N-dim integrand has a kink; tolerance = last successive Gauss-Hermite difference
+exp12,mc_direct_vs_gauss_hermite_N4,0.02791923654729369,0.027953190160778033,0.0002256555565873989,True,tolerance MC_Z*se = 2.26e-04
+exp12,mc_conditional_vs_gauss_hermite_N4,0.027952133017482426,0.027953190160778033,3.856921551112018e-05,True,tolerance MC_Z*se = 3.86e-05
+exp12,qmc_direct_vs_gauss_hermite_N4,0.02795239143089423,0.027953190160778033,2.1354710686834753e-06,True,tolerance MC_Z*se = 2.14e-06
+exp12,qmc_conditional_vs_gauss_hermite_N4,0.02795315057580499,0.027953190160778033,2.1848640816614984e-07,True,tolerance MC_Z*se = 2.18e-07
+exp12,conditioning_variance_ratio_N4,0.029213899309143136,0.5,0.5,True,"Var(conditional)/Var(direct) = 0.0292 must lie in [0,1] (Rao-Blackwell); variance reduction factor 34.2; QMC se direct 5.3e-07, conditional 5.5e-08"
+exp12,mc_direct_vs_gauss_hermite_N5,0.04042296465803616,0.040440780539924004,0.0002668170025247107,True,tolerance MC_Z*se = 2.67e-04
+exp12,mc_conditional_vs_gauss_hermite_N5,0.04044393118471381,0.040440780539924004,5.0786110472675805e-05,True,tolerance MC_Z*se = 5.08e-05
+exp12,qmc_direct_vs_gauss_hermite_N5,0.04044101054311294,0.040440780539924004,2.0949687556603737e-06,True,tolerance MC_Z*se = 2.09e-06
+exp12,qmc_conditional_vs_gauss_hermite_N5,0.04044072450898829,0.040440780539924004,2.283906661684683e-07,True,tolerance MC_Z*se = 2.28e-07
+exp12,conditioning_variance_ratio_N5,0.036229545880629245,0.5,0.5,True,"Var(conditional)/Var(direct) = 0.0362 must lie in [0,1] (Rao-Blackwell); variance reduction factor 27.6; QMC se direct 5.2e-07, conditional 5.7e-08"
+exp12,gamma_continuity_at_K,1.000088900582341e-12,0.0,1e-09,True,|Gamma(K -/+ eps) - Gamma(K)| for eps = 1e-12 (4.108); the jump equals eps Gamma'(K) -> 0
+exp12,gamma_slope_in_unit_interval,0.0,0.0,0.0,True,"Gamma' = Phi(d2) in [0.0003, 1.0000] on a grid in [0, 2K]; value = excess outside [0, 1], 0 = satisfied"
+exp12,gamma_lipschitz_constant,1.0000000000006821,1.0,1e-09,True,"sup |Gamma(p)-Gamma(q)|/|p-q| over random pairs is <= 1, attained for a >= K"
+exp12,gamma_slope_formula_vs_finite_difference,1.111362113448422e-10,0.0,1e-06,True,Phi(d2) against central differences of Gamma
+exp12,gamma_second_derivative_formula_vs_finite_difference,3.900312086635438e-07,0.0,2e-05,True,phi(d2)/((K-a) sqrt(lam1 tau)) against second differences (|a-K| > 1e-3)
+exp12,l1_tail_A_matches_exact_tail,3.0100859589710785e-05,0.0,0.005,True,max relative gap between sampled E|A_N - A_inf| and e^{r tau} sum_{i>N} a_i x_i (4.110); a_i = 2^-i
+exp12,l1_tail_A_rate_geometric,-0.6931518754298365,-0.6931471805599453,0.02,True,"slope of log E|A_N-A_inf| in N, observed -0.6932, exact -0.6931; tail halves per coordinate"
+exp12,l1_gamma_bounded_by_A,0.0,0.0,0.0,True,"E|Gamma(A_N)-Gamma(A_inf)| <= E|A_N-A_inf| since 0 <= Gamma' <= 1 (excess over the bound, 0 = satisfied)"
+exp12,price_truncation_error_bounded_by_tail,0.0,0.0,0.0,True,"|V_N - V_inf| <= sum_{i>N} a_i x_i + MC_Z se (coupled samples; excess over the bound, 0 = satisfied)"
+exp12,l1_tail_A_rate_polynomial,-0.9851152996431195,-1.0,0.08,True,"a_i = i^-2: slope of log E|A_N-A_inf| in log N, observed -0.985, exact -0.985"
+exp12,l1_gamma_bounded_by_A_polynomial,0.0,0.0,0.0,True,"same Lipschitz bound for a_i = i^-2 (excess over the bound, 0 = satisfied)"
+exp12,semi_closed_mc_over_A_vs_brute_force,0.05676833235514091,0.05667078672293072,0.0005507675451111193,True,e^(-r tau) mean Gamma(A_inf) (20000 samples) vs basket MC with N = 40
+exp12,semi_closed_qmc_conditional_vs_brute_force,0.05664351256555196,0.05667078672293072,0.0003074985298995662,True,conditional Sobol QMC (N = 40) vs brute-force basket MC
+exp12,semi_closed_kde_quadrature_vs_brute_force,0.05679588075303786,0.05667078672293072,0.0005783259804408674,True,quad of Gamma against Gaussian KDE (bandwidth 3.83e-03); tolerance = MC_Z*se + smoothing bias 2.76e-05
+exp12,semi_closed_kde_bias_matches_h2_formula,2.7548397896953736e-05,2.7558435329748045e-05,1.3779217664874024e-06,True,KDE minus sample mean of Gamma equals exp(-r tau) h^2/2 mean Gamma'' up to O(h^4)
+exp12,semi_closed_kde_density_mass,0.9999999999999957,1.0,1e-09,True,integral of the kernel density estimate over the quadrature range
+exp12,"pde_residual_x=1,tau=1",7.986350141931043e-06,0.0,5.3030216519861575e-05,True,"central differences with common z; mean |d_t V| = 0.036, MC_Z*se = 5.3e-05"
+exp12,"x1_delta_analytic_vs_finite_difference_x=1,tau=1",2.4391508037791e-06,0.0,1e-05,True,"central-difference error O(h^2), h = 2e-3 x_1; max over samples |central difference - e^(-r tau) a_1 e^(r tau) Phi(d1)| of the x_1-derivative"
+exp12,"x1_gamma_analytic_vs_finite_difference_x=1,tau=1",8.14667491544352e-06,0.0,0.0001,True,max over samples |second difference - e^(-r tau) a_1^2 e^(r tau) phi(d1)/(s1 sqrt(lam1 tau))|
+exp12,"pde_residual_x=1+0.5/i,tau=0.5",-2.214788808657941e-06,0.0,0.00014783415456878394,True,"central differences with common z; mean |d_t V| = 0.031, MC_Z*se = 1.5e-04"
+exp12,"x1_delta_analytic_vs_finite_difference_x=1+0.5/i,tau=0.5",1.5622631466261083e-07,0.0,1e-05,True,"central-difference error O(h^2), h = 2e-3 x_1; max over samples |central difference - e^(-r tau) a_1 e^(r tau) Phi(d1)| of the x_1-derivative"
+exp12,"x1_gamma_analytic_vs_finite_difference_x=1+0.5/i,tau=0.5",1.1494811826204265e-06,0.0,0.0001,True,max over samples |second difference - e^(-r tau) a_1^2 e^(r tau) phi(d1)/(s1 sqrt(lam1 tau))|
+exp12,quantlib_vs_gamma_conditional_call,1.1102230246251565e-16,0.0,1e-10,True,"max abs difference over 15 (tau, a) pairs; QuantLib Actual365Fixed, tau = days/365"

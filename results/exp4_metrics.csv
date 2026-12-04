@@ -1,0 +1,18 @@
+experiment,check,value,reference,tolerance,passed,note
+exp4,flow identity (2.102): exact exponential step vs closed form D_s X_T(f_j),8.646758784830051e-16,0.0,1e-12,True,"relative L2(Omega;H) error, same increments"
+exp4,"flow identity (2.102): exponential Euler restart, log-log slope in dt",0.5005854500692395,0.5,0.2,True,"restart from B(X_s) f_j, strong order of the scheme"
+exp4,"flow identity (2.102): exponential Milstein restart, log-log slope in dt",0.9961260835242968,1.0,0.2,True,finest-grid relative error 2.01e-05
+exp4,Cameron-Martin pathwise derivative: log-log slope of the error in window h,2.0000891864117323,2.0,0.2,True,"symmetric difference, eps = 1, error O(h^2)"
+exp4,Cameron-Martin pathwise derivative: smallest window relative error,3.028683414326422e-06,0.0,0.0001,True,h = 0.0156
+exp4,Clark-Ocone Z_s: max z-score of regression vs closed form,3.418829685784192,0.0,4.0,True,"s in [0.25, 0.5], coordinates [0, 1, 2, 5], 100000 paths"
+exp4,Clark-Ocone Z_s: max relative L2 error of regression vs closed form,0.0080944008731156,0.0,0.02,True,polynomial regression in X_s
+exp4,key identity (2.98): phi_s B(X_s) f_j - S(s-T) Z_s f_j,4.840572387365683e-13,0.0,1e-10,True,calls: Phi(d1) vs lognormal partial moment; smooth: likelihood-ratio delta vs g' integral
+exp4,delta from likelihood ratio vs differentiated payoff (smooth coordinates),3.056666031397981e-12,0.0,1e-10,True,
+exp4,mild portfolio (2.105)/(2.107): L2(Omega;H) terminal error log-log slope in dt,0.49131956735957644,0.5,0.2,True,"finest rms error 0.0130, exponential scheme"
+exp4,terminal error decreases with dt (coarsest/finest ratio >= 1.5),1.0,1.0,0.0,True,ratio 3.91
+exp4,bank-account position (2.106): max |V - phi X - theta B|,0.0,0.0,1e-12,True,all dates and paths of the dt study
+exp4,martingale: max z of E[S(-t)V_t] - V_0,1.9323641160914742,0.0,4.0,True,"dates [0.25, 0.5, 0.75, 1.0], all coordinates"
+exp4,martingale: max z of conditional mean E[(M_t - M_s)(M_s - E M_s)],2.1524124252922654,0.0,4.0,True,consecutive recorded dates
+exp4,dimension study: max key-identity residual over N,1.1933787291695808e-12,0.0,1e-10,True,"N in [2, 4, 6, 10]"
+exp4,path study: MC standard error log-log slope in paths,-0.50411908372903,-0.5,0.1,True,S(-T)G(X_T) mean vs V_0
+exp4,path study: max z of E[S(-T)G(X_T)] - V_0,3.242468425770022,0.0,4.0,True,

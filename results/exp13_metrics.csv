@@ -1,0 +1,32 @@
+experiment,check,value,reference,tolerance,passed,note
+exp13,2-D Gauss-Hermite price of the kinked claim vs closed forms (largest rule),0.0001235633614807552,0.0,0.0003,True,"error 2.6e-03 -> 1.2e-04 over nodes [25, 50, 100, 200, 300]"
+exp13,Gauss-Hermite error of the kinked claim: log-log slope in nodes,-1.2217092286867028,-1.0,0.5,True,kink of (x1 - x2)^+ and calls limits the rate
+exp13,market-1 leg vs QuantLib AnalyticEuropeanEngine,2.636779683484747e-16,0.0,1e-09,True,"r_1, sigma_1, Actual365Fixed"
+exp13,"cross-market leg c e^{(r2-r1) tau} BS_2 vs QuantLib (r_2, sigma_2)",1.3877787807814457e-16,0.0,1e-09,True,leg priced with r_2 and re-discounted with r_1
+exp13,"V_i(t,x) = e^{-r_i tau} E^Q[G_i|X_t=x] (4.122)/(4.123): Monte Carlo vs closed form, max z",1.6126613282141782,0.0,4.0,True,"40000 paths, 3 states, both components"
+exp13,analytic Phi_t = D_xV (4.124) vs central differences,1.0729650490315379e-07,0.0,1e-06,True,"kinked claim, 3 maturities"
+exp13,analytic diagonal of D^2_xV vs central differences,1.3235793900889803e-06,0.0,0.0001,True,"second differences, relative step 1e-4"
+exp13,analytic d_tV vs central differences,3.3923253095480277e-10,0.0,1e-06,True,
+exp13,pricing equation (2.21): d_tV + D_xV A x + 1/2 Tr D^2 V - A V,8.326672684688674e-17,0.0,1e-12,True,closed-form Greeks
+exp13,Q_t = A V - D_xV A X (below (4.127)),9.020562075079397e-17,0.0,1e-12,True,Q_t from (4.125) vs right-hand side
+exp13,quadrature Greeks (analytic integrand derivative) of the smoothed claim vs central differences,2.416919809289375e-07,0.0,1e-06,True,"psi_eps with eps = 0.1, 60^2 nodes"
+exp13,"V(t,x) -> G(x) as t -> T (terminal condition of V)",6.855405132455417e-12,0.0,0.0001,True,"tau = 1e-10, 1000 states"
+exp13,"Gram determinant of (B_t, A B_t), r_1 != r_2 (min over t)",1.0,1.0,0.0,True,min 4.000e-04
+exp13,negative control: Gram determinant for r_1 = r_2,8.673617379884035e-19,0.0,1e-14,True,B_t and A B_t collinear
+exp13,"Psi (4.127) vs minimum-Frobenius least-squares solution of Psi B = R, Psi A B = Q",8.881784197001252e-16,0.0,1e-10,True,20 states
+exp13,"symbolic solution of Psi B = R, Psi A B = Q vs (4.127): number of differing entries",0.0,0.0,0.0,True,sympy
+exp13,Psi_t B_t = R_t (4.126): max pathwise violation,6.698631629458469e-16,0.0,1e-12,True,"all dates and 4000 paths, steps = 40"
+exp13,Psi_t A B_t = Q_t (4.126): max pathwise violation,2.7755575615628914e-17,0.0,1e-12,True,"all dates and 4000 paths, steps = 40"
+exp13,V = Phi X + Psi B (4.128): max pathwise violation,7.771561172376096e-16,0.0,1e-12,True,"all dates and 4000 paths, steps = 40"
+exp13,Psi (4.127) vs generic projection construction (2.85): max pathwise violation,4.218847493575595e-15,0.0,1e-12,True,"all dates and 4000 paths, steps = 40"
+exp13,admissibility (2.79): Phi A X + Psi A B - A V: max pathwise violation,2.9967348047499343e-16,0.0,1e-12,True,"all dates and 4000 paths, steps = 40"
+exp13,pricing equation (2.21) along paths: max pathwise violation,2.9967348047499343e-16,0.0,1e-12,True,"all dates and 4000 paths, steps = 40"
+exp13,beta^i simplification (4.129)-(4.130): psi_ii + cross terms vs (V_i - X^i d_i V_i)/B^i: max pathwise violation,8.881784197001252e-16,0.0,1e-12,True,"all dates and 4000 paths, steps = 40"
+exp13,market-by-market decomposition (4.131) V_i = d_{x_i}V_i X^i + beta^i B^i: max pathwise violation,3.3306690738754696e-16,0.0,1e-12,True,"all dates and 4000 paths, steps = 40"
+exp13,"self-financing (4.128): L2(Omega;H) terminal error of the two-market portfolio, log-log slope in dt",0.4914695689434975,0.5,0.2,True,finest rms error 0.0238
+exp13,terminal error of the two-market portfolio decreases with dt (coarsest/finest >= 1.5),1.0,1.0,0.0,True,ratio 1.98
+exp13,"martingale (4.128): max z of E[S(-t)V(t,X_t)] - V_0",1.2943120489176376,0.0,4.0,True,"dates [0.25, 0.5, 0.75, 1.0] T"
+exp13,martingale: max z of conditional mean E[(M_t - M_s)(M_s - E M_s)],1.4152347807482528,0.0,4.0,True,consecutive dates
+exp13,market-1-only hedge: error variance vs E int e^{2 r1 (T-s)} (d_{x2}V_1 sigma_2 X^2)^2 ds,7.84927775703912e-05,0.0,0.002481991339321623,True,"observed 0.01407, quadrature 0.01399, dt = 0.0250"
+exp13,market-1-only hedge: variance does not vanish as dt -> 0 (finest/coarsest within 0.85..1.15),0.9376273678256397,1.0,0.15,True,variance 0.01500 -> 0.01407
+exp13,market-1-only hedge: finest-grid variance is positive and above the two-market error (ratio of rms),1.0,1.0,0.0,True,std 0.1186 vs rms 0.0238

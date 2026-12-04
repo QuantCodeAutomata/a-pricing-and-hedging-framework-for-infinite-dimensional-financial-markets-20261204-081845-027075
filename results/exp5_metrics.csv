@@ -1,0 +1,32 @@
+experiment,check,value,reference,tolerance,passed,note
+exp5,linearity_X^x=Y_x_commutative,1.782933830279812e-15,0.0,1e-12,True,solution of the linear SDE is linear in the initial condition (same noise and scheme)
+exp5,flow_identity_2.120_commutative,1.4438223913065535e-16,0.0,1e-12,True,"max |X^{B(x)e_k}_T - B(X^x_T)e_k| / max |B(X^x_T)e_k|, 64 Euler steps, 200 paths"
+exp5,linearity_X^x=Y_x_general,1.9518813225572715e-15,0.0,1e-12,True,solution of the linear SDE is linear in the initial condition (same noise and scheme)
+exp5,flow_identity_2.120_general_one_step_equals_commutator,1.1319070680748666e-16,0.0,1e-13,True,violation of (2.120) after one step equals -(B(B(x)dW)e_k - B(B(x)e_k)dW)
+exp5,flow_identity_2.120_general_violated,1.0,1.0,0.0,True,(2.120) fails for non-commuting B: relative violation after T=1 is 0.281; it needs B(B(x)u)v = B(B(x)v)u
+exp5,pde_2.122_residual_max_z_general,1.4226980637240985,0.0,4.0,True,"residual over MC standard error at 6 (t,x) points; max |residual|/sum|terms| = 0.012, largest term ratio se/sum|terms| = 0.008"
+exp5,V_antithetic_vs_plain_mc_z,0.19940653844354977,0.0,4.0,True,antithetic estimator 0.11313+-0.00002 vs plain 0.11311+-0.00007 (independent noise)
+exp5,pde_2.122_residual_max_z_commutative,1.9569400655942308,0.0,4.0,True,"residual over MC standard error at 6 (t,x) points; max |residual|/sum|terms| = 0.018, largest term ratio se/sum|terms| = 0.013"
+exp5,V_mc_vs_gauss_hermite_max_z,1.0633092830603783,0.0,4.0,True,"Euler MC vs Gauss-Hermite price (2.118), 6 points"
+exp5,DxV_tangent_flow_vs_gauss_hermite_max_z,1.1705888281017613,0.0,4.0,True,"pathwise D_xV = e^{-r tau} E[G'(X) Y] vs quadrature, all components"
+exp5,pde_2.122_residual_exact_quadratic_general,1.3620438110706345e-10,0.0,1e-06,True,"exact V by second-moment propagation, general non-commuting B; max residual / sum|terms| = 1.4e-10"
+exp5,pde_2.122_residual_gauss_hermite_softplus_commutative,7.130208575520727e-07,0.0,0.0001,True,max residual / sum|terms| = 1.1e-05; central-difference step h=0.01 in t limits accuracy
+exp5,hessian_gauss_hermite_vs_finite_difference_of_DxV,2.108455356142347e-08,0.0,1e-05,True,D^2_xV from the quadrature formula vs central difference of D_xV in x
+exp5,V_mc_vs_exact_quadratic_general_z,0.2230564313500573,0.0,4.0,True,"(2.118), non-commuting B"
+exp5,DxV_tangent_flow_vs_exact_quadratic_general_max_z,0.7550210900336255,0.0,4.0,True,"D_xV[h] = e^{-r tau} E[G'(X) D_xX h] with tangent flows, all components"
+exp5,hedge_quadratic_pnl_mean_max_z,1.59926249897591,0.0,4.0,True,E[Pi_T - G(X_T)] = 0 for every rebalancing frequency; V_0 = 4.0954
+exp5,hedge_quadratic_pnl_std_decreasing,0.0,0.0,0.0,True,std of the terminal replication error decreases as the number of rebalancing dates doubles
+exp5,hedge_quadratic_pnl_std_rate,0.4929157105654326,0.5,0.15,True,"log-log slope of std(P&L) vs rebalancing step; std at 2 dates = 0.0831, at 128 dates = 0.01092"
+exp5,hedge_quadratic_self_financing_defect_rate,0.9983781040377081,1.0,0.15,True,"RMS over paths and dates of <phi,dX> + theta d beta - dV (2.139) vs rebalancing step"
+exp5,martingale_2.135_quadratic_E[e^-rt V_t]_max_z,1.137292781912244,0.0,4.0,True,"E^Q[e^{-rt}V(t,X_t)] = V(0,x) at t = 1/4, 1/2, 3/4, 1"
+exp5,martingale_2.135_quadratic_conditional_slope_z,0.20519058714273855,0.0,4.0,True,regression of e^{-rt}V_t at t=3/4 on its value at t=1/4: slope 1
+exp5,martingale_2.135_quadratic_conditional_intercept_z,0.14316978110251877,0.0,4.0,True,same regression: intercept 0
+exp5,martingale_2.135_quadratic_conditional_bins_z,1.054375011187568,0.0,4.0,True,mean of the increment over 5 quantile bins of e^{-rt}V_t at t=1/4
+exp5,hedge_softplus_pnl_mean_max_z,3.2097192173084736,0.0,4.0,True,E[Pi_T - G(X_T)] = 0 for every rebalancing frequency; V_0 = 0.1339
+exp5,hedge_softplus_pnl_std_decreasing,0.0,0.0,0.0,True,std of the terminal replication error decreases as the number of rebalancing dates doubles
+exp5,hedge_softplus_pnl_std_rate,0.513641367404198,0.5,0.15,True,"log-log slope of std(P&L) vs rebalancing step; std at 2 dates = 0.0152, at 128 dates = 0.00179"
+exp5,hedge_softplus_self_financing_defect_rate,1.0039592665663417,1.0,0.15,True,"RMS over paths and dates of <phi,dX> + theta d beta - dV (2.139) vs rebalancing step"
+exp5,martingale_2.135_softplus_E[e^-rt V_t]_max_z,1.0672578096650978,0.0,4.0,True,"E^Q[e^{-rt}V(t,X_t)] = V(0,x) at t = 1/4, 1/2, 3/4, 1"
+exp5,martingale_2.135_softplus_conditional_slope_z,0.5012454659128108,0.0,4.0,True,regression of e^{-rt}V_t at t=3/4 on its value at t=1/4: slope 1
+exp5,martingale_2.135_softplus_conditional_intercept_z,0.4533515075561316,0.0,4.0,True,same regression: intercept 0
+exp5,martingale_2.135_softplus_conditional_bins_z,0.8057798407192158,0.0,4.0,True,mean of the increment over 5 quantile bins of e^{-rt}V_t at t=1/4
