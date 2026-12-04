@@ -1,0 +1,23 @@
+experiment,check,value,reference,tolerance,passed,note
+exp10,mc_vs_closed_form_max_z_t0.25,2.4396491397571283,0.0,4.0,True,"max over 16 coordinates of |MC - V_i| / se, 100000 antithetic samples, (4.85)-(4.86)"
+exp10,mc_vs_closed_form_max_z_t0.9,2.7147021557477733,0.0,4.0,True,"max over 16 coordinates of |MC - V_i| / se, 100000 antithetic samples, (4.85)-(4.86)"
+exp10,mc_standard_error_slope,-0.5090438804167547,-0.5,0.15,True,log-log slope of the standard error versus sample size
+exp10,bound_0_le_V_le_x_grid,0.0,0.0,1e-12,True,"max relative violation of 0 <= V_i <= x_i over 400 grid points (x/K in 1e-6..1e6, tau 1e-6..10)"
+exp10,tail_bound_max_ratio,0.0033124818610355505,0.0,1.0,True,max over N of sum_{i>N} V_i^2 / sum_{i>N} x_i^2 (<= 1 by (4.90))
+exp10,norm_bound_V_le_x,0.06903202759711356,0.0,1.0,True,||V||_H / ||x||_H with 1000 coordinates
+exp10,terminal_limit_distance,8.301352455812431e-05,0.0,0.001,True,||V - (x-K)^+||_H at tau = 1e-06
+exp10,terminal_limit_monotone,1.0,1.0,0.0,True,distance strictly decreasing as tau decreases
+exp10,terminal_limit_rate,0.5002983216305235,0.5,0.05,True,observed log-log rate in tau for the four smallest tau; at the money expected 1/2
+exp10,delta_vs_finite_difference,4.0683212132464064e-08,0.0,1e-06,True,"max |D_x V_i - Phi(d1_i)| over 200 coordinates, central difference (4.91)"
+exp10,gamma_vs_finite_difference,2.5975201597262743e-07,0.0,1e-05,True,max |second difference - phi(d1)/(x sqrt(lam tau))| in units of the natural scale 1/(x sqrt(lam tau)) (4.91)
+exp10,estimate_4_92_max_ratio,0.006554897543748267,0.0,1.0,True,"max LHS/RHS over t in the grid (<= 1), n = 1000 coordinates"
+exp10,estimate_4_93_max_ratio,7.621486245456573e-05,0.0,1.0,True,"max LHS/RHS over t in the grid (<= 1), n = 1000 coordinates"
+exp10,estimate_4_94_max_ratio,0.6583735150626681,0.0,1.0,True,"max LHS/RHS over t in the grid (<= 1), n = 1000 coordinates"
+exp10,estimate_4_94_blowup_rate,-1.000005024964042,-1.0,0.1,True,LHS of (4.94) ~ 1/(T-t) for the three times closest to T
+exp10,pde_4_95_residual_helpers,7.60500061362801e-17,0.0,1e-12,True,analytic residual with bs_call_theta/delta/gamma (theta defined via the PDE: algebraic identity)
+exp10,pde_4_95_residual_closed_form,2.980946110613114e-16,0.0,1e-12,True,analytic residual with dV/dt differentiated directly from (4.86)
+exp10,pde_4_95_residual_finite_difference,1.6820530342318677e-07,0.0,1e-06,True,"central differences of the price only, 8 coordinates, step_t 0.0001, relative step_x 0.001"
+exp10,pde_4_95_fd_order,1.9527802396813725,2.0,0.3,True,observed order of the finite-difference residual in the step (central differences)
+exp10,weak_equation_2_141_analytic_l2_residual,3.0463682735562917e-16,0.0,1e-12,True,"max over t < T grid and N <= 1000 of ||residual||_{l^2} (diagonal B, directional second derivatives)"
+exp10,weak_equation_2_141_fd_l2_residual,3.7063059487234813e-07,0.0,1e-05,True,"directional finite differences in H (cross terms computed), N in [4, 8, 16], t = 0.25"
+exp10,quantlib_per_coordinate_npv,2.0816681711721685e-16,0.0,1e-10,True,"max |NPV_QuantLib - V_i| over 20 coordinates and maturities [1, 30, 91, 182, 365] days"

@@ -177,3 +177,13 @@ def periodic_fields(n_modes: int, decay: float = 4.0, n_states: int = 4, seed: i
     for name in ("b", "c", "d", "h", "k"):
         out[name] = field(decay)
     return out
+
+
+def common_rate_market(n: int, rate: float = 0.05, lam_c: float = 0.04) -> dict[str, np.ndarray]:
+    """Diagonal market of Example 2 (4.97) with one common rate r for all coordinates (Section 4.2).
+
+    lam_i = lam_c / i^2, mu_i = r + 1 / i^2 (Eq. 4.21), x_i = 1 (constant spot of every coordinate); returns lam, mu, x0 and the scalar ``r``.
+    """
+    base = diagonal_market(n, vol1=float(np.sqrt(lam_c)), lam_power=2.0, x_power=0.0)
+    i = np.arange(1, n + 1, dtype=float)
+    return {"lam": base["lam"], "mu": rate + 1.0 / i**2, "x0": base["x0"], "r": np.array(rate)}

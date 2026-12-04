@@ -247,3 +247,131 @@ EXP7_N_PATHS_HEDGE_RUN = 5_000  # executed by default
 EXP7_N_PATHS_HEDGE_QUICK = 1_500  # tiny configuration used by the tests
 EXP7_CONTRAST = (4, 8)  # (assets, noise sources) of the non-injective market in the Theorem 3.7 contrast
 EXP7_ALPHA_MU_GAP = 1.0  # exponent of mu_i - r_i = lam_i^gap in diagonal_market (Eq. 4.11: sum (mu-r)^2/lam < infinity)
+
+# ---------------- exp10: Example 1, closed-form Hilbert-valued call options and the coordinatewise weak Black-Scholes equation (Section 2.3 (2.141), Section 4.1 (4.83)-(4.95))
+EXP10_VOL1 = 0.2  # volatility of the first coordinate, lam_i = vol1^2 / i^2 (Section 4.1; value not specified in the paper)
+EXP10_LAM_POWER = 2.0  # decay exponent of lam_i (trace class for > 1; not specified in the paper)
+EXP10_R_LOW = 0.01  # smallest coordinate rate r_i (bounded diagonal generator A = diag(r), non-constant; not specified in the paper)
+EXP10_R_HIGH = 0.08  # largest coordinate rate r_i (not specified in the paper)
+EXP10_X_POWER = 1.0  # x_i = i^-1 so that x lies in l^2 = H (Section 4.1 needs x in H; the decay is not specified in the paper)
+EXP10_MONEYNESS = 1.0  # strikes K_i = moneyness * x_i of the payoff (4.84), at the money (not specified in the paper)
+EXP10_N_MAX_RUN = 10_000  # coordinates standing in for N = infinity in the truncation / summability studies (executed)
+EXP10_N_MAX_PAPER = 100_000  # paper-scale number of coordinates (--full; array operations only, run time ~ 1 min)
+EXP10_N_MAX_QUICK = 1_000  # coordinates in the quick (test) configuration
+EXP10_N_TRUNC_LIST = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1_000, 2_000, 5_000]  # truncation levels N of the tail table (4.90)
+EXP10_T_EVAL = 0.25  # evaluation time t < T of the main checks, tau = 0.75 years (not specified in the paper)
+EXP10_T_GRID = [0.0, 0.25, 0.5, 0.75, 0.9, 0.99, 0.999]  # grid of t < T for the estimates (4.92)-(4.94), including near maturity
+EXP10_TAU_LIST = [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6]  # tau = T - t of the terminal-limit table (years)
+EXP10_N_MC_COORD = 16  # coordinates compared with Monte Carlo risk-neutral valuation (4.85)/(2.13)
+EXP10_MC_PATHS_RUN = 2_000_000  # Monte Carlo samples (antithetic, counting both members of a pair), executed
+EXP10_MC_PATHS_PAPER = 20_000_000  # paper-scale sample size (measured --full run time of the whole experiment: about 20 s)
+EXP10_MC_PATHS_QUICK = 100_000  # quick (test) configuration
+EXP10_MC_CHUNK = 100_000  # samples per chunk (memory control)
+EXP10_MC_PATHS_LIST = [1_000, 4_000, 16_000, 64_000, 256_000, 1_024_000]  # sample sizes of the Monte Carlo convergence table
+EXP10_MC_SLOPE_TOL = 0.15  # tolerance of the observed Monte Carlo log-log slope around -1/2 (numerical)
+EXP10_BOUND_X_LOG10 = [-6.0, -3.0, 0.0, 3.0, 6.0]  # log10 of x_i / K_i on the grid of the bound check (4.90), includes extreme values
+EXP10_BOUND_TAU = [1e-6, 1e-3, 0.1, 1.0, 10.0]  # tau values (years) of the bound grid, includes extremes (numerical)
+EXP10_BOUND_LAM = [1e-4, 4e-2, 1.0, 4.0]  # lambda_i values of the bound grid (numerical)
+EXP10_BOUND_R = [0.0, 0.01, 0.08, 0.5]  # rates of the bound grid (numerical)
+EXP10_FD_REL_STEP = 1e-3  # relative central-difference step in x_i for the Greeks / H-valued residual (numerical)
+EXP10_FD_STEP_T = 1e-4  # central-difference step in t (years) of the finite-difference PDE residuals (numerical)
+EXP10_FD_STEPS_LIST = [4e-2, 2e-2, 1e-2, 5e-3, 2.5e-3, 1.25e-3]  # steps of the finite-difference convergence table (relative in x, absolute in t)
+EXP10_N_RESID_LIST = [4, 8, 16, 32, 64, 128]  # truncations N of the directional finite-difference residual of (2.141)
+EXP10_N_RESID_LIST_QUICK = [4, 8, 16]  # quick (test) configuration
+EXP10_N_PDE_COORD = 8  # coordinates of the per-coordinate finite-difference residual (4.95)
+EXP10_QL_TAU_DAYS = [1, 30, 91, 182, 365]  # maturities in days (Actual365Fixed) of the QuantLib check, tau = days / 365
+EXP10_N_QL_COORD = 20  # coordinates priced with ql.AnalyticEuropeanEngine
+EXP10_N_GREEK_COORD = 200  # coordinates of the Greeks check (4.91); beyond this vol_i sqrt(tau) is so small that a coordinate is a numerical kink
+EXP10_GREEK_STEP_SD = 0.001  # central-difference step of the Greeks in units of x_i sqrt(lam_i tau), the width of the smooth region of V_i (numerical)
+
+# ---------------- exp8: geometric Brownian motion in Hilbert space, series convergence, Girsanov and uniqueness of Q (Section 4.1, (4.1)-(4.24))
+EXP8_VOL1 = 0.2  # volatility of the first coordinate, lam_i = vol1^2 / i^2 (not specified in the paper)
+EXP8_N_SERIES = 100_000  # number of coordinates of the closed-form series checks standing in for N = infinity (not specified in the paper)
+EXP8_N_COORD = 100  # coordinates simulated in the Monte Carlo checks (not specified in the paper)
+EXP8_N_COORD_QUICK = 30  # tiny configuration used by the tests
+EXP8_N_PATHS_PAPER = 100_000  # Monte Carlo paths, paper-scale (measured: default run ~8 s, --full ~55 s, peak RSS < 0.4 GiB)
+EXP8_N_PATHS_RUN = 10_000  # executed by default
+EXP8_N_PATHS_QUICK = 3_000  # tiny configuration used by the tests
+EXP8_N_STEPS = 20  # time steps of the exact-sampling grid on [0, T] (not specified in the paper)
+EXP8_CHUNK = 2_000  # paths per simulation chunk (memory control)
+EXP8_X_POWER = 1.0  # x_i = i^-1 so that x is in l^2 = H (the second-moment series needs x in H; not specified in the paper)
+EXP8_MU_GAP_POWER = 1.0  # mu_i - r_i = lam_i (Eq. 4.20-4.21 with lam_i = 1/i^2 up to the scale vol1^2)
+EXP8_MU_GAP_POWER_GIRSANOV = 0.8  # mu_i - r_i = lam_i^0.8 so that ||theta||^2 = sum lam_i^0.6 ~ 0.8 is moderate (Eq. 4.11 holds for lam_power*(2*0.8-1) = 1.2 > 1)
+EXP8_RATES_B = [0.0, 0.05, 0.5, 1.0, 2.0]  # constant rates r of the counterexample (4.23)-(4.24)
+EXP8_N_LIST = [10, 100, 1_000, 10_000, 100_000]  # truncation levels of the partial-sum tables
+EXP8_FLEX_GEO = 0.5  # a_i = 0.5^i of the flexibility construction r_i = mu_i + sqrt(lam_i) a_i (4.11) (not specified in the paper)
+EXP8_N_UNIQ_STATES = 20  # sampled states X_t entering the stacked shift equations of the uniqueness check (4.18)
+EXP8_N_ZERO_COORD = 3  # coordinates with x^i = 0 in the non-uniqueness contrast
+EXP8_TAIL_N_LIST = [5, 10, 20, 40, 80]  # truncation levels of the pathwise tail study of the series (4.7)
+
+# ---------------- exp11: Example 2 / Theorem 4.4, real-valued diagonal call options under a common rate and the real-valued Black-Scholes equation (Section 4.2, (4.97)-(4.103), (2.142)-(2.143), Prop. 2.9)
+EXP11_RATE = 0.05  # common interest rate r of the market (4.97) (per year; value 0.05 from the experiment design, not given in the paper)
+EXP11_LAM_C = 0.04  # lambda_i = c / i^2, i.e. first-coordinate volatility 0.2 (Section 4.2; c not specified in the paper)
+EXP11_C_PAPER = 1.0  # c = 1 reproduces sum_i 1/(c i^2) = pi^2/6 of the condition (4.20) in the paper's remark
+EXP11_N_PARTIAL_RUN = 1_000_000  # terms of the partial sums of (4.20) (executed)
+EXP11_N_PARTIAL_PAPER = 10_000_000  # paper-scale number of terms of the partial sums (array operations only)
+EXP11_N_PARTIAL_QUICK = 10_000  # quick (test) configuration
+EXP11_N_PARTIAL_LIST = [10, 100, 1_000, 10_000, 100_000, 1_000_000]  # partial-sum lengths reported in the table of (4.20)
+EXP11_MONEYNESS = 1.0  # K_i = moneyness * x_i with x_i = 1 for the call legs of (4.101) (at the money; not specified in the paper)
+EXP11_GEO_RATE = 0.5  # geometric coefficients a_i = 0.5^i (in l^2, Section 4.2 design)
+EXP11_POLY_RATE = 1.5  # polynomial coefficients a_i = i^-1.5 (in l^2 and l^1; Section 4.2 design)
+EXP11_T_EVAL = 0.25  # evaluation time t < T of the pricing checks, tau = 0.75 years (not specified in the paper)
+EXP11_N_MAX_RUN = 100_000  # coordinates standing in for N = infinity in the truncation study (executed)
+EXP11_N_MAX_PAPER = 1_000_000  # paper-scale number of coordinates (array operations only)
+EXP11_N_MAX_QUICK = 2_000  # quick (test) configuration
+EXP11_N_TRUNC_LIST = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1_000, 5_000, 20_000]  # truncation levels N of the series study (4.103)
+EXP11_N_MC_COORD = 100  # coordinates of the brute-force Monte Carlo valuation (design: N up to 50-200)
+EXP11_MC_PATHS_RUN = 400_000  # Monte Carlo samples (antithetic pairs counted twice), executed
+EXP11_MC_PATHS_PAPER = 4_000_000  # paper-scale sample size (--full: about 10 times the default MC time)
+EXP11_MC_PATHS_QUICK = 40_000  # quick (test) configuration
+EXP11_MC_CHUNK = 20_000  # samples per chunk (memory control)
+EXP11_MC_PATHS_LIST = [1_000, 4_000, 16_000, 64_000, 256_000]  # sample sizes of the Monte Carlo convergence table
+EXP11_MC_SLOPE_TOL = 0.15  # tolerance of the log-log slope of the standard error around -1/2 (numerical)
+EXP11_N_PDE = 30  # coordinates N of the finite-N value V^N entering the PDE residuals (2.142) (numerical)
+EXP11_T_PDE = [0.1, 0.25, 0.5, 0.75, 0.9]  # times t < T of the PDE residual checks (not specified in the paper)
+EXP11_FD_STEP_SD = 0.01  # central-difference step of the PDE residual in units of x_i sqrt(lam_i tau), the width of the smooth region of a leg (numerical)
+EXP11_FD_STEP_T_RATIO = 0.1  # finite-difference step in t (years) = ratio * step in sd units (numerical)
+EXP11_FD_STEPS_LIST = [0.08, 0.04, 0.02, 0.01, 0.005]  # steps (sd units) of the finite-difference convergence table
+EXP11_QL_TAU_DAYS = [1, 30, 91, 182, 365]  # maturities in days (Actual365Fixed) of the QuantLib check, tau = days / 365
+EXP11_N_QL_COORD = 20  # legs priced with ql.AnalyticEuropeanEngine
+EXP11_N_HEDGE_COORD = 20  # coordinates of the simulated market of the hedging experiment (design: about 20)
+EXP11_HEDGE_STEPS = [25, 50, 100, 200, 400, 800]  # rebalancing dates n of the hedging study (T = 1)
+EXP11_HEDGE_STEPS_QUICK = [25, 50, 100, 200]  # quick (test) configuration
+EXP11_HEDGE_PATHS_RUN = 20_000  # hedged paths (executed)
+EXP11_HEDGE_PATHS_PAPER = 200_000  # paper-scale number of hedged paths (measured --full run time of the whole experiment: about 17 min)
+EXP11_HEDGE_PATHS_QUICK = 4_000  # quick (test) configuration
+EXP11_HEDGE_CHUNK = 5_000  # paths per chunk (memory control)
+EXP11_HEDGE_SLOPE_TOL = 0.1  # tolerance of the log-log slope of the terminal P&L standard deviation around -1/2 (design: slope in [-0.6, -0.4])
+EXP11_MART_FRACTIONS = [0.25, 0.5, 0.75, 1.0]  # fractions of T at which the martingale property of e^{-rt} V(t, X_t) is tested
+EXP11_N_TRUNC_HEDGE = [1, 2, 3, 5, 8, 12, 20]  # numbers of hedged coordinates N of the truncation / decay table
+EXP11_STEPS_TRUNC = 200  # rebalancing dates of the truncation / decay table
+
+# ---------------- exp6: no-arbitrage in the Hilbert-lattice order (Section 3.1, Proposition 3.1, Corollary 3.2, (3.1), (3.6), (4.83))
+EXP6_N_ASSETS = 5  # dimension N of H = R^N of the portfolio family (not specified in the paper)
+EXP6_VOL1 = 0.3  # volatility of the first coordinate, lam_i = vol1^2 / i^2 (not specified in the paper)
+EXP6_RATE = 0.03  # constant rate r of the market with dense (all of L(H)) positions (A = rI commutes with every operator; not specified in the paper)
+EXP6_N_PORTFOLIOS_PAPER = 500  # admissible portfolios, paper-scale (spec 200-500; measured: default run ~80 s, --full ~6.5 min, peak RSS 0.33 GiB)
+EXP6_N_PORTFOLIOS_RUN = 240  # executed by default (half dense with constant r, half diagonal with non-constant r)
+EXP6_N_PORTFOLIOS_QUICK = 24  # tiny configuration used by the tests
+EXP6_N_ZERO_PORTFOLIOS = 4  # trivial portfolios phi = 0 appended to each family
+EXP6_N_PATHS_PAPER = 100_000  # Monte Carlo paths per family, paper-scale
+EXP6_N_PATHS_RUN = 40_000  # executed by default
+EXP6_N_PATHS_QUICK = 4_000  # tiny configuration used by the tests
+EXP6_N_STEPS = 50  # rebalancing dates of the discrete martingale transform on [0, T]
+EXP6_N_STEPS_QUICK = 20  # tiny configuration used by the tests
+EXP6_CHUNK = 10_000  # paths per chunk (memory control)
+EXP6_N_STRATA = 12  # portfolios entering the conditional martingale test across the time strata
+EXP6_N_ORDER_SAMPLES = 300  # random integer vectors of the order-axiom check
+EXP6_MECH_ASSETS = 6  # assets N of the market with fewer noise sources than assets (not specified in the paper)
+EXP6_MECH_NOISE = 3  # noise sources M < N, so that range B(x) is a proper subspace of H (not specified in the paper)
+EXP6_MECH_EPS = 0.3  # size eps of the drift perturbation F(x) = eps diag(w) x (not specified in the paper)
+EXP6_MECH_PATHS_PAPER = 20_000  # paths of the mechanism study, paper-scale
+EXP6_MECH_PATHS_RUN = 5_000  # executed by default
+EXP6_MECH_PATHS_QUICK = 1_000  # tiny configuration used by the tests
+EXP6_MECH_STEPS = 100  # Euler steps of the mechanism study
+EXP6_MECH_STEPS_QUICK = 40  # tiny configuration used by the tests
+EXP6_MECH_STEPS_LIST = [25, 50, 100, 200]  # Euler step counts of the drift convergence table
+EXP6_RANGE_N_MAX = 100_000  # truncation level standing in for infinitely many coordinates in the range study (not specified in the paper)
+EXP6_RANGE_EXPONENT = 1.0  # c_i = i^-1 (in l^2, F in H) and s_i = 1/i (compact volatility), so sum (c_i/s_i)^2 diverges (Section 3.1 discussion)
+EXP6_RANGE_N_LIST = [1, 10, 100, 1_000, 10_000, 100_000]  # truncation levels n of the range study
+EXP6_RANGE_BOUNDS = [2.0, 5.0, 10.0, 20.0, 50.0, 100.0]  # norm bounds C of the bounded-shift residual study
