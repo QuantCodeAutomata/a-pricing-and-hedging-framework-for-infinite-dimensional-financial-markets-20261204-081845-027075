@@ -5,18 +5,18 @@ exp3,analytic vs finite-difference DV,1.0772432279537725e-08,0.0,1e-05,True,"cen
 exp3,analytic vs finite-difference D2V,6.055850332309376e-07,0.0,1e-05,True,"central differences, relative step 1e-04"
 exp3,analytic vs finite-difference dtV,2.4204194204457963e-11,0.0,1e-05,True,"central differences, relative step 1e-04"
 exp3,analytic vs finite-difference trace,6.572679454863728e-08,0.0,1e-05,True,"central differences, relative step 1e-04"
-exp3,theta B_t - R_t (Eq. 2.86),1.3322676295501878e-15,0.0,1e-11,True,"sampled (t, X_t)"
+exp3,theta B_t - R_t (Eq. 2.86),8.881784197001252e-16,0.0,1e-11,True,"sampled (t, X_t)"
 exp3,theta A B_t - Q_t (Eq. 2.86),8.326672684688674e-17,0.0,1e-11,True,"sampled (t, X_t)"
-exp3,V - phi X - theta B (Eq. 2.87),1.3322676295501878e-15,0.0,1e-11,True,"sampled (t, X_t)"
-exp3,projection theta vs min-Frobenius lstsq theta,1.4432899320127035e-15,0.0,1e-10,True,theta~ P_M equals the minimum-norm solution
-exp3,admissibility phi A X + theta A B - A V (Eq. 2.79),2.8973542354378268e-09,0.0,1e-05,True,"limited by Gauss-Hermite accuracy, see exp3_quadrature_convergence"
-exp3,pricing PDE residual (Eq. 2.21),2.8973542354378268e-09,0.0,1e-05,True,"analytic d_tV, D_xV, Tr D^2V"
-exp3,D_xV is a genuine full matrix (min off-diagonal share > 0.05),1.0,1.0,0.0,True,min share 0.501
-exp3,terminal replication phi_T X_T + theta_T B_T - G(X_T) (Eq. 2.91),1.5543122344752192e-15,0.0,1e-12,True,"R_T = G - DG x, Q_T from (2.21)"
-exp3,self-financing (Eq. 2.90): L2(Omega;H) terminal error log-log slope in dt,0.4073038036830451,0.5,0.2,True,observed strong rate of the discrete Ito sum; finest rms error 0.0045
-exp3,terminal error decreases with dt (coarsest/finest ratio >= 1.5),1.0,1.0,0.0,True,ratio 1.76
-exp3,"martingale (2.92): max z of E[S(-t)V(t,X_t)] - V_0",2.0329900495049165,0.0,4.0,True,"all components and dates [0.25, 0.5, 0.75, 1.0]"
-exp3,martingale (2.92): max z of conditional mean E[(M_t - M_s)(M_s - E M_s)],1.630339969371864,0.0,4.0,True,consecutive recorded dates
-exp3,dimension study: max identity residual (2.87) over N,1.3322676295501878e-15,0.0,1e-11,True,"N in [2, 3]"
-exp3,path study: MC standard error log-log slope in paths,-0.4832373345805815,-0.5,0.1,True,S(-T)G(X_T) mean vs V_0
-exp3,path study: max z of E[S(-T)G(X_T)] - V_0,2.302296254577449,0.0,4.0,True,
+exp3,V - phi X - theta B (Eq. 2.87),8.881784197001252e-16,0.0,1e-11,True,"sampled (t, X_t)"
+exp3,projection theta vs min-Frobenius lstsq theta,1.3322676295501878e-15,0.0,1e-10,True,theta~ P_M equals the minimum-norm solution
+exp3,admissibility phi A X + theta A B - A V (Eq. 2.79),3.524271375600352e-09,0.0,1e-05,True,"limited by Gauss-Hermite accuracy, see exp3_quadrature_convergence"
+exp3,pricing PDE residual (Eq. 2.21),3.524271368661458e-09,0.0,1e-05,True,"analytic d_tV, D_xV, Tr D^2V"
+exp3,D_xV is a genuine full matrix (min off-diagonal share > 0.05),1.0,1.0,0.0,True,min share 0.507
+exp3,terminal replication phi_T X_T + theta_T B_T - G(X_T) (Eq. 2.91),1.2212453270876722e-15,0.0,1e-12,True,"R_T = G - DG x, Q_T from (2.21)"
+exp3,self-financing (Eq. 2.90): L2(Omega;H) terminal error log-log slope in dt,0.49927705278404827,0.5,0.2,True,observed strong rate of the discrete Ito sum; finest rms error 0.0013
+exp3,terminal error decreases with dt (coarsest/finest ratio >= 1.5),1.0,1.0,0.0,True,ratio 5.66
+exp3,"martingale (2.92): max z of E[S(-t)V(t,X_t)] - V_0",1.7090846147289918,0.0,4.0,True,"all components and dates [0.25, 0.5, 0.75, 1.0]"
+exp3,martingale (2.92): max z of conditional mean E[(M_t - M_s)(M_s - E M_s)],1.7137530694656797,0.0,4.0,True,consecutive recorded dates
+exp3,dimension study: max identity residual (2.87) over N,1.3322676295501878e-15,0.0,1e-11,True,"N in [2, 3, 4]"
+exp3,path study: MC standard error log-log slope in paths,-0.5048028757356613,-0.5,0.1,True,S(-T)G(X_T) mean vs V_0
+exp3,path study: max z of E[S(-T)G(X_T)] - V_0,1.8004361046840305,0.0,4.0,True,

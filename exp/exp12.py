@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy.stats import norm
 import matplotlib.pyplot as plt
 
 from src import config as cfg
@@ -39,16 +40,21 @@ def _estimators(n: int, rng: np.random.Generator, n_paths: int, log2_pts: int, n
     qd = sobol_qmc(f_dir, n, log2_pts, cfg.EXP12_QMC_REPS, seed)
     qc = sobol_qmc(f_con, n - 1, log2_pts, cfg.EXP12_QMC_REPS, seed)
     ref = quad[-1]["conditional_Nminus1_dim"]
-    last_gap_con = abs(quad[-1]["conditional_Nminus1_dim"] - quad[-2]["conditional_Nminus1_dim"])
     last_gap_dir = abs(quad[-1]["direct_N_dim"] - quad[-2]["direct_N_dim"])
     rows.append(metric_row(EXP, f"gauss_hermite_conditional_converged_N{n}", quad[-2]["conditional_Nminus1_dim"], 1e-8, ref,
                            "smooth (N-1)-dim integrand: last two node counts agree (4.107)"))
     rows.append(metric_row(EXP, f"gauss_hermite_direct_vs_conditional_N{n}", quad[-1]["direct_N_dim"], max(last_gap_dir, 1e-9), ref,
                            "direct N-dim integrand has a kink; tolerance = last successive Gauss-Hermite difference"))
+    qmc_dims = {"qmc_direct": n, "qmc_conditional": n - 1}
     for name, (m, se) in {"mc_direct": est["mc_direct"][:2], "mc_conditional": est["mc_conditional"][:2],
                           "qmc_direct": qd, "qmc_conditional": qc}.items():
-        rows.append(metric_row(EXP, f"{name}_vs_gauss_hermite_N{n}", m, cfg.MC_Z * se + last_gap_con, ref,
-                               f"tolerance MC_Z*se + reference quadrature gap = {cfg.MC_Z * se:.2e} + {last_gap_con:.2e}"))
+        # A scrambled Sobol sequence of 2**log2_pts points keeps u >= 2**-(log2_pts+1), so the normal transform cuts the
+        # Gaussian tails beyond z_max; the induced bias (at most dim * 2 * Phi(-z_max) * |ref|) is added to the band.
+        bias = 0.0
+        if name in qmc_dims:
+            bias = qmc_dims[name] * 2.0 * norm.sf(norm.ppf(1.0 - 2.0 ** -(log2_pts + 1))) * abs(ref)
+        rows.append(metric_row(EXP, f"{name}_vs_gauss_hermite_N{n}", m, cfg.MC_Z * se + bias + 1e-12, ref,
+                               f"tolerance MC_Z*se + tail-truncation bias = {cfg.MC_Z * se:.2e} + {bias:.2e}"))
     var_d, var_c = est["mc_direct"][2], est["mc_conditional"][2]
     rows.append(metric_row(EXP, f"conditioning_variance_ratio_N{n}", var_c / var_d, 0.5, 0.5,
                            f"Var(conditional)/Var(direct) = {var_c / var_d:.4f} must lie in [0,1] (Rao-Blackwell); "

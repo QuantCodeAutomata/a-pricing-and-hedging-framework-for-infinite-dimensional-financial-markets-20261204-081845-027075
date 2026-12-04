@@ -1,14 +1,14 @@
 experiment,check,value,reference,tolerance,passed,note
-exp11,condition_4_20_partial_sum_c1,1.6448340718480623,1.6449340668482264,0.000101,True,"sum_(i<=N) (r-mu_i)^2/lam_i = sum 1/(c i^2), N = 10000; tolerance = 1.01 x the tail bound 1/(cN) (the sharper tail is 1/(cN) - 1/(2cN^2); 1% margin for rounding of r - mu_i)"
-exp11,condition_4_20_partial_sum_c0.04,41.12085179620132,41.12335167120566,0.002525,True,"sum_(i<=N) (r-mu_i)^2/lam_i = sum 1/(c i^2), N = 10000; tolerance = 1.01 x the tail bound 1/(cN) (the sharper tail is 1/(cN) - 1/(2cN^2); 1% margin for rounding of r - mu_i)"
-exp11,mc_vs_closed_form_z_geometric_t0.25,0.052002675298842484,0.0,4.0,True,"|MC - V| / se, N = 100 coordinates, 40000 antithetic samples, V = 0.068409"
-exp11,mc_vs_closed_form_z_geometric_t0.9,0.6274470483838329,0.0,4.0,True,"|MC - V| / se, N = 100 coordinates, 40000 antithetic samples, V = 0.020093"
-exp11,mc_vs_closed_form_z_polynomial_t0.25,0.4215254310226743,0.0,4.0,True,"|MC - V| / se, N = 100 coordinates, 40000 antithetic samples, V = 0.148941"
-exp11,mc_vs_closed_form_z_polynomial_t0.9,0.5733309360046203,0.0,4.0,True,"|MC - V| / se, N = 100 coordinates, 40000 antithetic samples, V = 0.040771"
-exp11,mc_standard_error_slope,-0.52592296217033,-0.5,0.15,True,log-log slope of the standard error versus sample size
+exp11,condition_4_20_partial_sum_c1,1.6449339668472414,1.6449340668482264,1.01e-07,True,"sum_(i<=N) (r-mu_i)^2/lam_i = sum 1/(c i^2), N = 10000000; tolerance = 1.01 x the tail bound 1/(cN) (the sharper tail is 1/(cN) - 1/(2cN^2); 1% margin for rounding of r - mu_i)"
+exp11,condition_4_20_partial_sum_c0.04,41.12334917118256,41.12335167120566,2.525e-06,True,"sum_(i<=N) (r-mu_i)^2/lam_i = sum 1/(c i^2), N = 10000000; tolerance = 1.01 x the tail bound 1/(cN) (the sharper tail is 1/(cN) - 1/(2cN^2); 1% margin for rounding of r - mu_i)"
+exp11,mc_vs_closed_form_z_geometric_t0.25,0.3210055907370277,0.0,4.0,True,"|MC - V| / se, N = 100 coordinates, 4000000 antithetic samples, V = 0.068409"
+exp11,mc_vs_closed_form_z_geometric_t0.9,0.24370655929998938,0.0,4.0,True,"|MC - V| / se, N = 100 coordinates, 4000000 antithetic samples, V = 0.020093"
+exp11,mc_vs_closed_form_z_polynomial_t0.25,0.8421208083940702,0.0,4.0,True,"|MC - V| / se, N = 100 coordinates, 4000000 antithetic samples, V = 0.148941"
+exp11,mc_vs_closed_form_z_polynomial_t0.9,1.0917695570464896,0.0,4.0,True,"|MC - V| / se, N = 100 coordinates, 4000000 antithetic samples, V = 0.040771"
+exp11,mc_standard_error_slope,-0.5095286533145592,-0.5,0.15,True,log-log slope of the standard error versus sample size
 exp11,truncation_error_over_bound_max_geometric,0.04909476019734018,0.0,1.0,True,max over N of |V - V^N| / sum_(i>N) a_i x_i (<= 1 since 0 <= leg_i <= a_i x_i); tail beyond the stored coordinates by the Hurwitz zeta function
-exp11,truncation_error_over_bound_max_polynomial,0.042522072578472896,0.0,1.0,True,max over N of |V - V^N| / sum_(i>N) a_i x_i (<= 1 since 0 <= leg_i <= a_i x_i); tail beyond the stored coordinates by the Hurwitz zeta function
-exp11,truncation_error_rate_polynomial,-0.49904578730526383,-0.5,0.1,True,"log-log slope of the truncation error in N for a_i = i^-1.5 (tail of the series ~ N^-1/2), N >= 100"
+exp11,truncation_error_over_bound_max_polynomial,0.04252207257847289,0.0,1.0,True,max over N of |V - V^N| / sum_(i>N) a_i x_i (<= 1 since 0 <= leg_i <= a_i x_i); tail beyond the stored coordinates by the Hurwitz zeta function
+exp11,truncation_error_rate_polynomial,-0.49959932717387395,-0.5,0.1,True,"log-log slope of the truncation error in N for a_i = i^-1.5 (tail of the series ~ N^-1/2), N >= 100"
 exp11,truncation_error_rate_geometric,-0.7047565007190832,-0.6931471805599453,0.1,True,"slope of log error against N for a_i = 2^-i (geometric decay), N <= 20"
 exp11,pde_4_100_analytic_residual_geometric,1.1192627636218934e-17,0.0,1e-12,True,"|d_tV + r D_xV[x] + 1/2 sum lam_i x_i^2 d_ii V - rV| for V^N, N = 30, t in [0.1, 0.25, 0.5, 0.75, 0.9]; d_t from (4.103)"
 exp11,pde_4_100_per_leg_residual_geometric,2.233456475320139e-17,0.0,1e-12,True,"max over legs of the 1-D Black-Scholes residual (rate r, vol sqrt(lam_i))"
@@ -18,23 +18,23 @@ exp11,pde_4_100_analytic_residual_polynomial,2.1216789894895246e-17,0.0,1e-12,Tr
 exp11,pde_4_100_per_leg_residual_polynomial,2.233456475320139e-17,0.0,1e-12,True,"max over legs of the 1-D Black-Scholes residual (rate r, vol sqrt(lam_i))"
 exp11,pde_4_100_fd_residual_polynomial,3.375651356997758e-06,0.0,1e-05,True,"central differences of the assembled V only, step 0.01 (sd units), t in [0.1, 0.25, 0.5, 0.75, 0.9]"
 exp11,pde_4_100_fd_order_polynomial,2.0010281974053328,2.0,0.3,True,observed order of the finite-difference residual in the step (three largest steps)
-exp11,pde_2_142_residual_geometric,5.204170427930421e-18,0.0,1e-12,True,"residual of the N-dimensional equation (2.142), N in 1..1000"
+exp11,pde_2_142_residual_geometric,5.204170427930421e-18,0.0,1e-12,True,"residual of the N-dimensional equation (2.142), N in 1..20000"
 exp11,pde_2_143_residual_equals_tail_geometric,5.290906601729263e-18,0.0,1e-12,True,residual of (2.143) with the series cut at N equals sum_(i>N) a_i (d_t L_i - r L_i)
 exp11,pde_2_143_residual_below_tail_bound_geometric,0.5404215912651936,0.0,1.0,True,"max over N with bound > 1e-10 (below, rounding of 1e-17 dominates) of |residual of (2.143)| / ((r + sqrt(lam_1)/(2 sqrt(2 pi tau))) sum_(i>N) a_i x_i)"
-exp11,pde_2_142_residual_polynomial,4.440892098500626e-16,0.0,1e-12,True,"residual of the N-dimensional equation (2.142), N in 1..1000"
-exp11,pde_2_143_residual_equals_tail_polynomial,4.445228907190568e-16,0.0,1e-12,True,residual of (2.143) with the series cut at N equals sum_(i>N) a_i (d_t L_i - r L_i)
-exp11,pde_2_143_residual_below_tail_bound_polynomial,0.5273242786655356,0.0,1.0,True,"max over N with bound > 1e-10 (below, rounding of 1e-17 dominates) of |residual of (2.143)| / ((r + sqrt(lam_1)/(2 sqrt(2 pi tau))) sum_(i>N) a_i x_i)"
+exp11,pde_2_142_residual_polynomial,2.4077961846558082e-15,0.0,1e-12,True,"residual of the N-dimensional equation (2.142), N in 1..20000"
+exp11,pde_2_143_residual_equals_tail_polynomial,2.4084467059592995e-15,0.0,1e-12,True,residual of (2.143) with the series cut at N equals sum_(i>N) a_i (d_t L_i - r L_i)
+exp11,pde_2_143_residual_below_tail_bound_polynomial,0.5271426288787529,0.0,1.0,True,"max over N with bound > 1e-10 (below, rounding of 1e-17 dominates) of |residual of (2.143)| / ((r + sqrt(lam_1)/(2 sqrt(2 pi tau))) sum_(i>N) a_i x_i)"
 exp11,quantlib_leg_npv,3.2612801348363973e-16,0.0,1e-10,True,"max |NPV_QuantLib - L_i| over 20 legs, maturities [1, 30, 91, 182, 365] days, both decays"
 exp11,quantlib_assembled_price,1.942890293094024e-16,0.0,1e-10,True,"|sum_i a_i NPV_i - V(t, x)|"
-exp11,hedge_terminal_pnl_mean_z_max_geometric,1.6211370530619682,0.0,4.0,True,"max over n of |mean(Pi_T - g(X_T))| / se, N = 20, 4000 paths; mean is exactly 0 for the exact-Q recursion of Prop. 2.9"
-exp11,hedge_terminal_pnl_std_slope_geometric,-0.503241543677898,-0.5,0.1,True,log-log slope of std(Pi_T - g(X_T)) in the number of rebalancing dates n (expected -1/2)
-exp11,hedge_self_financing_defect_order_geometric,0.9917772782537448,1.0,0.15,True,"log-log slope of the RMS per-step defect <phi,dX> + theta dbeta - dV (2.139) in dt; expected order 1 (Ito remainder (1/2) V_xx ((dX)^2 - lam x^2 dt) = O(dt))"
-exp11,hedge_martingale_max_abs_z_geometric,1.1607830192965047,0.0,4.0,True,"max over n and t in [0.25, 0.5, 0.75, 1.0] T of |mean(e^(-rt) V(t,X_t)) - V(0,x)| / se"
-exp11,truncated_hedge_bias_z_max_geometric,1.6317810707840654,0.0,4.0,True,"hedging only the first N coordinates: mean P&L = -e^(rT) sum_(i>N) a_i L_i(0,x) (z-test, N in [1, 2, 3, 5, 8, 12, 20], n = 200)"
-exp11,truncated_hedge_std_ratio_geometric,0.10846769622447955,0.0,0.5,True,std of the P&L hedging all 20 coordinates over std hedging only the first one (hedging more coordinates reduces the error)
-exp11,hedge_terminal_pnl_mean_z_max_polynomial,1.3979919469386153,0.0,4.0,True,"max over n of |mean(Pi_T - g(X_T))| / se, N = 20, 4000 paths; mean is exactly 0 for the exact-Q recursion of Prop. 2.9"
-exp11,hedge_terminal_pnl_std_slope_polynomial,-0.48889421636552993,-0.5,0.1,True,log-log slope of std(Pi_T - g(X_T)) in the number of rebalancing dates n (expected -1/2)
-exp11,hedge_self_financing_defect_order_polynomial,0.9955406503285196,1.0,0.15,True,"log-log slope of the RMS per-step defect <phi,dX> + theta dbeta - dV (2.139) in dt; expected order 1 (Ito remainder (1/2) V_xx ((dX)^2 - lam x^2 dt) = O(dt))"
-exp11,hedge_martingale_max_abs_z_polynomial,1.7878763198969463,0.0,4.0,True,"max over n and t in [0.25, 0.5, 0.75, 1.0] T of |mean(e^(-rt) V(t,X_t)) - V(0,x)| / se"
-exp11,truncated_hedge_bias_z_max_polynomial,1.0597640805580941,0.0,4.0,True,"hedging only the first N coordinates: mean P&L = -e^(rT) sum_(i>N) a_i L_i(0,x) (z-test, N in [1, 2, 3, 5, 8, 12, 20], n = 200)"
-exp11,truncated_hedge_std_ratio_polynomial,0.15252025407043038,0.0,0.5,True,std of the P&L hedging all 20 coordinates over std hedging only the first one (hedging more coordinates reduces the error)
+exp11,hedge_terminal_pnl_mean_z_max_geometric,1.545723820333333,0.0,4.0,True,"max over n of |mean(Pi_T - g(X_T))| / se, N = 20, 200000 paths; mean is exactly 0 for the exact-Q recursion of Prop. 2.9"
+exp11,hedge_terminal_pnl_std_slope_geometric,-0.49214736940432013,-0.5,0.1,True,log-log slope of std(Pi_T - g(X_T)) in the number of rebalancing dates n (expected -1/2)
+exp11,hedge_self_financing_defect_order_geometric,0.9914280031831242,1.0,0.15,True,"log-log slope of the RMS per-step defect <phi,dX> + theta dbeta - dV (2.139) in dt; expected order 1 (Ito remainder (1/2) V_xx ((dX)^2 - lam x^2 dt) = O(dt))"
+exp11,hedge_martingale_max_abs_z_geometric,1.3739975021971074,0.0,4.0,True,"max over n and t in [0.25, 0.5, 0.75, 1.0] T of |mean(e^(-rt) V(t,X_t)) - V(0,x)| / se"
+exp11,truncated_hedge_bias_z_max_geometric,1.9955951746456422,0.0,4.0,True,"hedging only the first N coordinates: mean P&L = -e^(rT) sum_(i>N) a_i L_i(0,x) (z-test, N in [1, 2, 3, 5, 8, 12, 20], n = 200)"
+exp11,truncated_hedge_std_ratio_geometric,0.11227638566783239,0.0,0.5,True,std of the P&L hedging all 20 coordinates over std hedging only the first one (hedging more coordinates reduces the error)
+exp11,hedge_terminal_pnl_mean_z_max_polynomial,1.504442666624557,0.0,4.0,True,"max over n of |mean(Pi_T - g(X_T))| / se, N = 20, 200000 paths; mean is exactly 0 for the exact-Q recursion of Prop. 2.9"
+exp11,hedge_terminal_pnl_std_slope_polynomial,-0.4906891331356774,-0.5,0.1,True,log-log slope of std(Pi_T - g(X_T)) in the number of rebalancing dates n (expected -1/2)
+exp11,hedge_self_financing_defect_order_polynomial,0.9914637878513523,1.0,0.15,True,"log-log slope of the RMS per-step defect <phi,dX> + theta dbeta - dV (2.139) in dt; expected order 1 (Ito remainder (1/2) V_xx ((dX)^2 - lam x^2 dt) = O(dt))"
+exp11,hedge_martingale_max_abs_z_polynomial,1.7510755850538364,0.0,4.0,True,"max over n and t in [0.25, 0.5, 0.75, 1.0] T of |mean(e^(-rt) V(t,X_t)) - V(0,x)| / se"
+exp11,truncated_hedge_bias_z_max_polynomial,2.1520436196587336,0.0,4.0,True,"hedging only the first N coordinates: mean P&L = -e^(rT) sum_(i>N) a_i L_i(0,x) (z-test, N in [1, 2, 3, 5, 8, 12, 20], n = 200)"
+exp11,truncated_hedge_std_ratio_polynomial,0.152191041064463,0.0,0.5,True,std of the P&L hedging all 20 coordinates over std hedging only the first one (hedging more coordinates reduces the error)
